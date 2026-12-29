@@ -8,16 +8,17 @@ The layout is a clone of Herdr main 0.1.16. Its 268px sidebar stacks workspace-c
 2. casting.js records three maps by terminal address. `sanguo.cast` stores IDs, `sanguo.rare` stores edition sprite names and `sanguo.origins` records manager, label or the assigning camp. The last map distinguishes an explicitly labeled lord from the automatic manager and lets a late terminal recognize a camp change. Never prune when terminals() is empty during startup.
 3. A valid `sanguo.role` overrides the draw. On a lord change, remove outgoing officers before counting uses. Each draw chooses randomly among the least-used eligible IDs. Meng Huo and Lady Zhurong enter every draw, Lü Bu dark draws only. The rare roll is independent at 10%.
 4. words.js contains the Chinese and English names, titles, toast lines, stages and counts. The lines are original dramatizations. The [novel’s chapter index](https://zh.wikisource.org/wiki/三國演義) is useful for checking episodes. Language follows the layout override, then `sanguo.system_language` from AppleLanguages or POSIX locale, then Chinese.
-5. Herdr isolates mod imports. After editing words.js refresh both copies.
+5. Herdr isolates mod imports. After editing words.js refresh the three copies.
 
 ```sh
 cp mods/sanguo-agents/words.js mods/sanguo-status/words.js
 cp mods/sanguo-agents/words.js mods/sanguo-toast/words.js
+cp mods/sanguo-agents/words.js mods/sanguo-spaces/words.js
 ```
 
 Working frames swap every 800 ms and sleeping frames every 1800 ms. The two images overlap and their opacity clamps for a crisp swap. Helpers show completed work as idle. The toast mod uses the done or blocked image and substitutes the localized display name in the line. Inactive windows use terminal-notifier or osascript on macOS and notify-send on Linux. Windows has no native banner integration.
 
-The status mod counts agents and updates the Dock badge. When enabled and visible it checks Claude, Codex and Gemini usage every five minutes. Failed providers are hidden. The agents mod uses hc read for Claude model and context details.
+The status mod counts agents and their helpers (counts.js) and updates the Dock badge. When enabled and visible it checks Claude, Codex and Gemini usage every five minutes. Failed providers are hidden. The agents mod uses hc read for Claude model and context details.
 
 ## Regenerate the art
 

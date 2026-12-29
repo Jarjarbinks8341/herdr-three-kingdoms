@@ -4,6 +4,8 @@ English | [中文](README.zh.md)
 
 You are the Emperor. Pick **Liu Bei**, **Cao Cao** or **Sun Quan** under **Settings → Look → Lord**. Your lead agent becomes that lord. Its helpers appear beneath it as officers of the same camp, with their task and remote machine when applicable.
 
+![Liu Bei leading three officers, one of them awaiting the Emperor](docs/window-en.png)
+
 ![The three camps and the outsiders, in roster order](docs/cast.png)
 
 | Lord | Officers in portrait order |
@@ -32,7 +34,7 @@ hc label t7 sanguo.role=guanyu
 
 Cards and helpers show 36px bust portraits. A gold arrow marks work in progress, a red exclamation asks for a decision and a green check marks victory. Resting officers lower their eyes. Working and resting portraits move gently between two frames.
 
-Every fresh assignment has a 10% chance of a special title and a gold-framed portrait with gilded trim. Each character has original victory and appeal lines inspired by the novel. Blocked agents count toward the Dock badge.
+Every fresh assignment has a 10% chance of a special title and a gold-framed portrait with gilded trim. Each character has original victory and appeal lines inspired by the novel. Blocked agents, helpers included, count toward the Dock badge.
 
 ![Gold editions](docs/rare.png)
 

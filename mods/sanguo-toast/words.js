@@ -1,5 +1,5 @@
 // Every word this layout shows, in Chinese and English. A mod can't import another's
-// files, so sanguo-toast and sanguo-status hold copies: edit this one, then copy it over them.
+// files, so sanguo-toast, sanguo-status and sanguo-spaces hold copies: edit this one, then copy it over them.
 
 // The layout option: "auto", "zh" or "en".
 export const LANGUAGE_OPTION = "language";
@@ -96,6 +96,21 @@ const zh = {
     working: (n) => `${n} 位在出征`, idle: (n) => `${n} 位在休整`,
   },
   nobody: "营中无人",
+  // Everything around the officers: spaces, machines, the status bar and login notices.
+  ui: {
+    spaces: "空间", thisComputer: "本机", commands: "命令", loading: "加载中…",
+    copy: "复制", copied: "已复制",
+    needsLogin: "需要登录，请运行",
+    machineNeedsLogin: (machine) => `${machine} 需要登录，请运行`,
+    loginTip: (machine, command) => `${machine} 需要登录：运行 ${command}。点击可复制。`,
+    machineState: { connected: "已连接", connecting: "连接中", asleep: "休眠", unreachable: "无法连接", needs_login: "需要登录" },
+    stopsOnLogout: "断开连接后 agent 会停止。点击查看解决办法。",
+    rebuilt: "已重建 ·", rebuiltTip: "这台机器已重建或更换。点击连接新机器。",
+    connect: "连接", connecting: "连接中…", connectFailed: "无法连接。",
+    newSpaceOn: (machine) => `在${machine ?? "本机"}新建空间`, newSpaceThere: "在此新建空间",
+    usageWeek: "每周",
+    usage: (period, percent, resets) => `${period} 已用 ${percent}%${resets ? `，${resets} 重置` : ""}`,
+  },
   // {name} is the display name, so an edition reuses its hero's lines.
   lines: {
     "liubei": {
@@ -321,6 +336,20 @@ const en = {
     working: (n) => `${n} on campaign`, idle: (n) => `${n} resting`,
   },
   nobody: "Camp is quiet",
+  ui: {
+    spaces: "Spaces", thisComputer: "This computer", commands: "commands", loading: "Loading…",
+    copy: "Copy", copied: "Copied",
+    needsLogin: "needs a login: run",
+    machineNeedsLogin: (machine) => `${machine} needs a login: run`,
+    loginTip: (machine, command) => `${machine} needs a login: run ${command}. Click for Copy.`,
+    machineState: { connected: "connected", connecting: "connecting", asleep: "asleep", unreachable: "unreachable", needs_login: "needs login" },
+    stopsOnLogout: "Agents stop when you disconnect. Click for the fix.",
+    rebuilt: "rebuilt ·", rebuiltTip: "This machine was rebuilt or replaced. Click to connect to the new one.",
+    connect: "Connect", connecting: "Connecting…", connectFailed: "Couldn't connect.",
+    newSpaceOn: (machine) => `New space on ${machine ?? "this computer"}`, newSpaceThere: "New space there",
+    usageWeek: "week",
+    usage: (period, percent, resets) => `${period} ${percent}% used${resets ? `, resets ${resets}` : ""}`,
+  },
   lines: {
     "liubei": {
       "done": "{name}: Three visits and the Sleeping Dragon joins us!",

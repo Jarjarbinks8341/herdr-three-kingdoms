@@ -40,8 +40,11 @@ test("an edition has its own name", () => {
 });
 
 test("the mods and the option hold no words of their own", () => {
-  for (const mod of ["sanguo-agents", "sanguo-toast", "sanguo-status"]) {
-    assert.doesNotMatch(readFileSync(new URL(`../mods/${mod}/main.js`, import.meta.url), "utf8"), /[\u4e00-\u9fff]/, mod);
+  const english = Object.values(WORDS.en.ui).filter((word) => typeof word === "string");
+  for (const mod of ["sanguo-agents", "sanguo-toast", "sanguo-status", "sanguo-spaces"]) {
+    const source = readFileSync(new URL(`../mods/${mod}/main.js`, import.meta.url), "utf8");
+    assert.doesNotMatch(source, /[\u4e00-\u9fff]/, mod);
+    for (const word of english) assert.ok(!source.includes(`"${word}"`), `${mod}: "${word}" belongs in words.js`);
   }
   const { language } = JSON.parse(readFileSync(new URL("../layouts/three-kingdoms.json", import.meta.url), "utf8")).options;
   assert.deepEqual(language.choices.map((c) => c.value), ["auto", ...Object.keys(WORDS)]);
@@ -51,4 +54,5 @@ test("the copies of words.js are the same", () => {
   const read = (mod) => readFileSync(new URL(`../mods/${mod}/words.js`, import.meta.url), "utf8");
   assert.equal(read("sanguo-toast"), read("sanguo-agents"));
   assert.equal(read("sanguo-status"), read("sanguo-agents"));
+  assert.equal(read("sanguo-spaces"), read("sanguo-agents"));
 });
