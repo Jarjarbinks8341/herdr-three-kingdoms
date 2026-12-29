@@ -34,9 +34,9 @@ function pixels(name) {
 }
 
 test("both portrait editions cover the full grid and keep readable status marks", () => {
-  assert.equal(HEROES.length, 23);
-  assert.equal(readdirSync(new URL("sprites/", dir)).length, 322);
-  assert.equal(readdirSync(new URL("banners/", dir)).length, 92);
+  assert.equal(HEROES.length, 27);
+  assert.equal(readdirSync(new URL("sprites/", dir)).length, 378);
+  assert.equal(readdirSync(new URL("banners/", dir)).length, 108);
   const seen = new Set();
   for (const hero of HEROES) for (const rare of ["","-rare"]) {
     for (const pose of poses) {

@@ -21,6 +21,10 @@ const zh = {
     "xuchu": "许褚",
     "dianwei": "典韦",
     "zhangliao": "张辽",
+    "yujin": "于禁",
+    "zhanghe": "张郃",
+    "yuejin": "乐进",
+    "xuhuang": "徐晃",
     "xiahoudun": "夏侯惇",
     "simayi": "司马懿",
     "sunquan": "孙权",
@@ -46,6 +50,10 @@ const zh = {
     "xuchu": "虎痴",
     "dianwei": "古之恶来",
     "zhangliao": "威震逍遥津",
+    "yujin": "毅重将军",
+    "zhanghe": "巧变良将",
+    "yuejin": "先登骁将",
+    "xuhuang": "长驱直入",
     "xiahoudun": "独目将军",
     "simayi": "晋宣帝",
     "sunquan": "吴大帝",
@@ -130,6 +138,22 @@ const zh = {
       "done": "{name}：逍遥津上，吴军已退！",
       "blocked": "{name}：合肥兵少，可开门突击？"
     },
+    "yujin": {
+      "done": "{name}：营寨先立，追兵已破！",
+      "blocked": "{name}：秋雨连旬，可要移营高处？"
+    },
+    "zhanghe": {
+      "done": "{name}：街亭已破，马谡弃山而走！",
+      "blocked": "{name}：木门道窄，恐有伏兵，还追么？"
+    },
+    "yuejin": {
+      "done": "{name}：城头先登，大旗已插上！",
+      "blocked": "{name}：云梯已架好，可许我先登？"
+    },
+    "xuhuang": {
+      "done": "{name}：长驱直入，樊城之围已解！",
+      "blocked": "{name}：云长是我故交，此战打不打？"
+    },
     "xiahoudun": {
       "done": "{name}：一目足矣，曹性已斩！",
       "blocked": "{name}：左目中箭，还追不追？"
@@ -188,6 +212,10 @@ const en = {
     "xuchu": "Xu Chu",
     "dianwei": "Dian Wei",
     "zhangliao": "Zhang Liao",
+    "yujin": "Yu Jin",
+    "zhanghe": "Zhang He",
+    "yuejin": "Yue Jin",
+    "xuhuang": "Xu Huang",
     "xiahoudun": "Xiahou Dun",
     "simayi": "Sima Yi",
     "sunquan": "Sun Quan",
@@ -213,6 +241,10 @@ const en = {
     "xuchu": "Tiger Fool",
     "dianwei": "E Lai Reborn",
     "zhangliao": "Scourge of Xiaoyao Ford",
+    "yujin": "The Unbending",
+    "zhanghe": "Master of Change",
+    "yuejin": "First over the Wall",
+    "xuhuang": "Breaker of Sieges",
     "xiahoudun": "One-Eyed General",
     "simayi": "Emperor Xuan of Jin",
     "sunquan": "Emperor Da of Wu",
@@ -293,6 +325,22 @@ const en = {
     "zhangliao": {
       "done": "{name}: Wu has retreated from Xiaoyao Ford!",
       "blocked": "{name}: Hefei has few defenders. Shall we sally?"
+    },
+    "yujin": {
+      "done": "{name}: Camp first, then the pursuers. Both done!",
+      "blocked": "{name}: The autumn rain won’t stop. Move camp uphill?"
+    },
+    "zhanghe": {
+      "done": "{name}: Jieting is ours. Ma Su fled the hill!",
+      "blocked": "{name}: Mumen Trail is narrow. Risk an ambush?"
+    },
+    "yuejin": {
+      "done": "{name}: First over the wall. Our banner is up!",
+      "blocked": "{name}: The ladders are ready. May I go first?"
+    },
+    "xuhuang": {
+      "done": "{name}: Straight through! The siege of Fancheng is broken!",
+      "blocked": "{name}: Guan Yu is an old friend. Do I fight him?"
     },
     "xiahoudun": {
       "done": "{name}: One eye was enough to slay Cao Xing!",

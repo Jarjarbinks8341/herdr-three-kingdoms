@@ -1,6 +1,7 @@
 export const CAMPS = {
   liubei: ["guanyu", "zhangfei", "zhugeliang", "zhaoyun", "machao", "weiyan", "huangzhong"],
-  caocao: ["guojia", "xuchu", "dianwei", "zhangliao", "xiahoudun", "simayi"],
+  caocao: ["guojia", "xuchu", "dianwei", "xiahoudun", "simayi",
+    "zhangliao", "yujin", "zhanghe", "yuejin", "xuhuang"],
   sunquan: ["zhouyu", "luxun", "lumeng", "ganning", "taishici", "huanggai"],
 };
 export const HEROES = [...Object.keys(CAMPS), ...Object.values(CAMPS).flat(), "lubu"];
