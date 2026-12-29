@@ -103,18 +103,65 @@ def string(ring):
     return lambda midi, seconds: pluck(midi, max(ring, seconds))
 
 
+def wind(seconds):
+    """Autumn wind: noise through a slowly moving gust."""
+    n = int(RATE * seconds)
+    t = np.arange(n) / RATE
+    air = sosfilt(butter(2, [250, 900], "band", fs=RATE, output="sos"), rng.normal(0, 1, n))
+    gusts = 0.45 + 0.35 * np.sin(2 * np.pi * t / 7.3 - 1.2) + 0.2 * np.sin(2 * np.pi * t / 3.1)
+    return air * gusts * np.clip(t / 4, 0, 1) * np.clip((t[-1] - t) / 4, 0, 1)
+
+
+def bird():
+    """Two or three falling chirps."""
+    out = np.zeros(int(RATE * 0.9))
+    for i in range(rng.integers(2, 4)):
+        t = np.arange(int(RATE * 0.11)) / RATE
+        phase = 2 * np.pi * np.cumsum(3300 - 7000 * t + 250 * np.sin(2 * np.pi * 28 * t)) / RATE
+        at = int(RATE * 0.2 * i)
+        out[at : at + len(t)] += np.sin(phase) * np.sin(np.pi * t / t[-1]) ** 2
+    return out
+
+
 def liubei():
-    """Peach garden: G gong, unhurried. Flute over a rolling zither."""
-    s = Score(tempo=66, bars=16)
-    a = [(74, 1.5), (76, .5), (79, 2), (76, 1), (74, 1), (71, 2), (69, 1.5), (71, .5), (74, 1), (76, 1), (74, 4)]
-    b = [(79, 1.5), (81, .5), (83, 2), (81, 1), (79, 1), (76, 2), (74, 1), (76, 1), (79, 1), (76, 1), (74, 4)]
-    c = [(71, 1), (74, 1), (76, 2), (74, 1), (71, 1), (69, 2), (67, 1.5), (69, .5), (71, 1), (69, 1), (67, 4)]
-    s.line(a + b + a + c, flute, 0.30, 0.15)
-    chords = [(43, 50, 55, 59), (40, 47, 52, 55), (45, 52, 57, 62), (43, 50, 55, 62)] * 2
-    chords += chords[:4] + [(40, 47, 52, 55), (38, 45, 50, 57), (43, 50, 55, 59), (43, 50, 55, 59)]
-    for bar, (w, x, y, z) in enumerate(chords[:16]):
-        for i, m in enumerate((w, x, y, z, y + 12, z, y, x)):
-            s.add(bar * 4 + i / 2, pluck(m, 3), 0.20 if i else 0.28, -0.3)
+    """Three scenes: the peach garden oath, the thatched cottage at Longzhong, autumn wind at Wuzhang Plains."""
+    s = Score(tempo=66, bars=24)
+    rolling = lambda bar, chord, gain, steps: [
+        s.add(bar * 4 + i / 2, pluck(m, 3), gain * (1.4 if i == 0 else 1), -0.3)
+        for i, m in enumerate((*chord, chord[3] + 12, chord[3], chord[2], chord[1])) if i in steps]
+    g, e, a, d = (43, 50, 55, 59), (40, 47, 52, 55), (45, 52, 57, 62), (38, 45, 50, 57)
+
+    # The oath, bars 0-7. The brothers come in one by one: flute, deep string, then drum and high string.
+    oath = [(67, 1), (71, 1), (74, 2), (76, 1.5), (74, .5), (71, 2), (74, 1), (76, 1), (79, 2), (76, 1), (74, 1), (71, 1), (69, 1)]
+    vow = [(79, 1.5), (81, .5), (83, 2), (81, 1), (79, 1), (76, 2), (74, 1), (76, 1), (79, 1), (76, 1), (74, 4)]
+    s.line(oath + vow, flute, 0.30, 0.15)
+    s.line(oath[6:] + vow, lambda m, sec: pluck(m - 24, max(3, sec), 0.7), 0.34, -0.15, start=8)
+    s.line(vow, string(2.5), 0.24, 0.35, start=16)
+    for bar, chord in enumerate((g, e, a, d, g, e, a, g)):
+        rolling(bar, chord, 0.17, range(8))
+        if bar >= 4:
+            s.add(bar * 4, drum(1.4, 60), 0.30)
+            s.add(bar * 4 + 2, drum(1.2, 68), 0.18)
+
+    # The cottage, bars 8-15: flute over a rolling zither, birds outside.
+    call = [(74, 1.5), (76, .5), (79, 2), (76, 1), (74, 1), (71, 2), (69, 1.5), (71, .5), (74, 1), (76, 1), (74, 4)]
+    home = [(71, 1), (74, 1), (76, 2), (74, 1), (71, 1), (69, 2), (67, 1.5), (69, .5), (71, 1), (69, 1), (67, 4)]
+    s.line(call + home, flute, 0.28, 0.15, start=32)
+    for bar, chord in enumerate((g, e, a, (43, 50, 55, 62), e, d, g, g), start=8):
+        rolling(bar, chord, 0.20, range(8))
+    for beat, pan in ((33, .7), (39.5, -.6), (46, .5), (55, -.7), (61, .6)):
+        s.add(beat, bird(), 0.035, pan)
+
+    # Wuzhang Plains, bars 16-23: the same notes with E as home. The call from the cottage
+    # returns at the end and breaks off: the work is left unfinished.
+    lament = [(64, 3), (67, 1), (69, 2), (67, 2), (64, 2), (62, 2), (59, 4), (64, 2), (67, 1), (69, 1), (71, 3), (69, 1)]
+    s.line(lament, lambda m, sec: flute(m, sec, 0.06), 0.27, 0.1, start=64)
+    s.line([(74, 2), (76, 1), (79, 3)], lambda m, sec: flute(m, sec, 0.06), 0.15, 0.1, start=89)
+    s.add(62, wind(36), 0.16)
+    for bar, chord in enumerate((e, a, e, (35, 42, 47, 50), e, a, e), start=16):
+        rolling(bar, chord, 0.15, (0, 2, 5) if bar < 20 else (0, 3))
+    for bar in (16, 18, 20, 21, 22):
+        s.add(bar * 4, drum(2.2, 46), 0.26)
     s.render("liubei")
 
 

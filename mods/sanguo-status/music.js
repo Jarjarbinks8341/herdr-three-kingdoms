@@ -8,7 +8,7 @@ const OWN_FOLDER = "music/three-kingdoms";
 const OWN_FILE = /\.(mp3|m4a|aac|wav|aiff?|flac)$/i;
 const LORDS = ["liubei", "caocao", "sunquan"];
 export const VOLUMES = { soft: 0.15, normal: 0.4 };
-// A track lasts about a minute. One that ends sooner than this was killed or couldn't play.
+// A track lasts a minute or more. One that ends sooner than this was killed or couldn't play.
 const TOO_SHORT = 5000;
 const MAX_FAILURES = 3;
 const EXEC_TIMEOUT = 600000;
