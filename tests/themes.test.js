@@ -56,13 +56,14 @@ function pixels(path) {
 }
 
 const LORDS = ["liubei", "caocao", "sunquan"];
-const BACKDROPS = ["scene", "glow", "map"];
+const BACKDROPS = ["scene", "glow", "map", "oath"];
 
-test("the map is an optional third backdrop", () => {
+test("the map and the oath are optional backdrops", () => {
   const { backdrop } = LAYOUT.options;
   assert.equal(backdrop.default, "scene");
   assert.deepEqual(backdrop.choices.map(choice => choice.value), BACKDROPS);
   assert.equal(backdrop.choices[2].label, "Map · 天下地图");
+  assert.equal(backdrop.choices[3].label, "Peach garden oath · 桃园结义");
   assert.deepEqual(backdropFor({}, false), LAYOUT.background);
   assert.deepEqual(backdropFor({lord:"unknown", backdrop:"map"}, true),
     {image:"backgrounds/three-kingdoms/map-liubei-dark.png", fit:"cover"});
@@ -71,7 +72,7 @@ test("the map is an optional third backdrop", () => {
 for (const [appearance, t] of Object.entries(THEMES)) {
   for (const lord of LORDS) for (const backdrop of BACKDROPS) {
     test(`${lord} / ${appearance} / ${backdrop} resolves to the right file`, () => {
-      const prefix = backdrop === "glow" ? "" : `${backdrop}-${lord}-`;
+      const prefix = { glow: "", oath: "oath-" }[backdrop] ?? `${backdrop}-${lord}-`;
       assert.deepEqual(backdropFor({lord, backdrop}, appearance === "dark"), {
         image: `backgrounds/three-kingdoms/${prefix}${appearance}.png`,
         fit: "cover",
@@ -93,7 +94,7 @@ for (const [appearance, t] of Object.entries(THEMES)) {
     }
   });
 
-  for (const kind of ["", ...LORDS.flatMap(lord => [`scene-${lord}-`, `map-${lord}-`])]) test(`${appearance}: terminal text reads over ${kind || "glow-"}backdrop`, () => {
+  for (const kind of ["", "oath-", ...LORDS.flatMap(lord => [`scene-${lord}-`, `map-${lord}-`])]) test(`${appearance}: terminal text reads over ${kind || "glow-"}backdrop`, () => {
     const opacity = LAYOUT.terminal_opacity;
     const bg = rgb(t.background);
     const fg = rgb(t.foreground);

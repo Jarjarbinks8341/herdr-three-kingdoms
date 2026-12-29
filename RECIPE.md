@@ -44,7 +44,7 @@ The third Backdrop choice, **Map · 天下地图**, shows an original map of Chi
 
 ![Map preview](docs/map.png)
 
-Each 300×175 scene scales 8× with nearest-neighbor sampling. Keep the party low and right and important features inside the central crop. The spaces mod resolves `scene-<lord>-<appearance>.png`, `map-<lord>-<appearance>.png` or the shared glow in `backdrop.js`. It checks the active layout before updating it. All fourteen images must keep terminal text at 4.5:1 after blending at 0.5 opacity, allowing at most 1% outliers. Panel foreground and muted text require 4.5:1, dim and accent 3:1.
+Each 300×175 scene scales 8× with nearest-neighbor sampling. Keep the party low and right and important features inside the central crop. The spaces mod resolves `scene-<lord>-<appearance>.png`, `map-<lord>-<appearance>.png`, `oath-<appearance>.png` or the shared glow in `backdrop.js`. It checks the active layout before updating it. All sixteen images must keep terminal text at 4.5:1 after blending at 0.5 opacity, allowing at most 1% outliers. Panel foreground and muted text require 4.5:1, dim and accent 3:1.
 
 ## Packaging and manual checks
 

@@ -45,6 +45,10 @@ Choose **Settings → Look → Backdrop → Map** for an original pixel map of C
 
 ![Map with Liu Bei selected](docs/map.png)
 
+Choose **Peach garden oath** for Liu Bei, Guan Yu and Zhang Fei at the incense table. It has a day and a night version and stays the same whoever leads.
+
+![Peach garden oath at night](backgrounds/three-kingdoms/oath-dark.png)
+
 Spaces get seven emblems in order — Peach Garden, Hulao Pass, Sleeping Dragon Ridge, Red Cliffs, Changban Bridge, Bronze Sparrow Terrace and Wuzhang Plains.
 
 ## Install

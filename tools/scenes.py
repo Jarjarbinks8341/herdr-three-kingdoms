@@ -1,4 +1,4 @@
-"""Peach garden and Red Cliffs, drawn on a 300 by 175 grid."""
+"""Peach garden, Red Cliffs and the peach garden oath, drawn on a 300 by 175 grid."""
 from PIL import ImageDraw
 import math, os, random
 from PIL import Image
@@ -85,6 +85,16 @@ PARTIES = {
 }
 
 
+def tree(c, draw, rng, x, y, direction, wood, petals):
+    draw.line([(x,y),(x-6*direction,y-30),(x+6*direction,y-55)],wood,6)
+    for k in range(10):
+        tx=x+rng.randrange(-34,44)
+        ty=y-rng.randrange(54,86)
+        draw.line([(x,y-45),(tx,y-54),(tx,ty)],wood,2)
+        for _ in range(21):
+            c.disc(tx+rng.randrange(-12,12),ty+rng.randrange(-8,8),rng.randrange(1,5),rgb(rng.choice(petals)))
+
+
 def garden(c, draw, rng, color):
     c.sky(["#f9e3c3","#fff0d8","#ffedcf","#f9d1aa"],100)
     c.disc(218,44,16,rgb("#f8bc83"))
@@ -100,15 +110,7 @@ def garden(c, draw, rng, color):
         draw.polygon([(x,y-40),(x-21,y-35),(x-16,y-29),(x-22,y-24),(x,y-27)],color)
         draw.line((x-14,y-31,x-4,y-33),"#f5cf80",2)
     for x,y,direction in [(48,139,1),(290,132,-1),(12,154,1)]:
-        wood="#93624c"
-        draw.line([(x,y),(x-6*direction,y-30),(x+6*direction,y-55)],wood,6)
-        for k in range(10):
-            tx=x+rng.randrange(-34,44)
-            ty=y-rng.randrange(54,86)
-            draw.line([(x,y-45),(tx,y-54),(tx,ty)],wood,2)
-            for _ in range(21):
-                c.disc(tx+rng.randrange(-12,12),ty+rng.randrange(-8,8),rng.randrange(1,5),
-                       rgb(rng.choice(["#cf7572","#ee9990","#ffb6a1","#ffdcc3"])))
+        tree(c,draw,rng,x,y,direction,"#93624c",["#cf7572","#ee9990","#ffb6a1","#ffdcc3"])
     for _ in range(330):
         x,y=rng.randrange(W),rng.randrange(125,H)
         draw.line((x,y,x+2,y),rng.choice(["#e19b86","#fff1c6","#dbb67f"]))
@@ -140,6 +142,67 @@ def fleet(c, draw, rng):
     c.land(ridge(132,[(7,49,3),(4,24,1)]),rgb("#141823"),rgb("#6f3933"),5)
 
 
+OATH = {
+    False: dict(sky=["#f9e3c3","#fff0d8","#ffedcf","#f9d1aa"], orb="#f8bc83", cloud="#fff4dc",
+                far=("#bdc6af","#e5d9b6"), near=("#90afa0","#c3cfac"), ground=("#e9ca96","#fbe2ae"),
+                wood="#93624c", petals=["#cf7572","#ee9990","#ffb6a1","#ffdcc3"],
+                fallen=["#e19b86","#fff1c6","#dbb67f"], shadow="#c39168", cloth=("#b8483c","#8f3530","#f2c063"),
+                bronze="#7a6248", smoke="#fffaf0", ember="#e8662f", tint=("#ffdbac",.12)),
+    True: dict(sky=["#0e1526","#1a2138","#322a46","#573a4c"], orb="#d8c49a", cloud="#3b3a55",
+               far=("#262b44","#3a3a56"), near=("#1b2a35","#2b3c44"), ground=("#2a2630","#453641"),
+               wood="#2c1c22", petals=["#6d3047","#8c4259","#a95a6c","#c17c85"],
+               fallen=["#8c4a5c","#5d4450","#3b323d"], shadow="#151219", cloth=("#7c2c2c","#561f25","#b98a45"),
+               bronze="#6b5138", smoke="#6d6b80", ember="#ff9440", tint=("#271821",.3)),
+}
+
+
+def oath(dark):
+    """The peach garden oath: Zhang Fei, Liu Bei and Guan Yu behind an incense table."""
+    c=Canvas()
+    draw=ImageDraw.Draw(c.img)
+    rng=random.Random(184)
+    p=OATH[dark]
+    c.sky(p["sky"],108)
+    if dark:
+        for _ in range(70):
+            c.dot(rng.randrange(W),rng.randrange(66),rgb("#79778a"))
+    c.disc(171,50,13,rgb(p["orb"]))
+    for x,y in [(98,42),(158,55),(136,32)]:
+        c.cloud(x,y,rgb(p["cloud"]))
+    c.land(peaks(108,[(60,36),(128,44),(158,30),(196,26),(250,42)],.8,4),*map(rgb,p["far"]),16)
+    c.land(ridge(100,[(6,26,1),(4,13,1)]),*map(rgb,p["near"]),11)
+    c.land(ridge(118,[(3,48,0),(2,15,2)]),*map(rgb,p["ground"]),8)
+    for x,y,direction in [(66,128,1),(236,127,-1),(28,142,1),(278,143,-1)]:
+        tree(c,draw,rng,x,y,direction,p["wood"],p["petals"])
+    for _ in range(330):
+        x,y=rng.randrange(W),rng.randrange(122,H)
+        draw.line((x,y,x+2,y),rng.choice(p["fallen"]))
+    # The brothers stand twice as large as the riverbank party: here they are the subject.
+    for name,x,y in [("zhangfei",76,89),("guanyu",176,89),("liubei",126,85)]:
+        rows,pal=sprites.figure(name)
+        big=["".join(ch*2 for ch in row) for row in rows for _ in range(2)]
+        draw.ellipse((x+2,y+43,x+46,y+50),p["shadow"])
+        c.sprite(big,pal,x,y,rgb(p["tint"][0]),p["tint"][1])
+    cloth,fold,trim=p["cloth"]
+    draw.ellipse((124,144,177,150),p["shadow"])
+    draw.rectangle((126,131,175,146),cloth)
+    for x in range(131,175,8):
+        draw.line((x,135,x,146),fold)
+    draw.rectangle((124,129,177,131),trim)
+    draw.line((126,146,175,146),trim)
+    draw.rectangle((145,124,156,128),p["bronze"])
+    draw.line((143,123,158,123),p["bronze"])
+    for x in (147,150,154):
+        draw.line((x,118,x,122),trim)
+        c.dot(x,117,rgb(p["ember"]))
+    for x in (131,137,165,171):
+        draw.rectangle((x,126,x+2,128),p["smoke"])
+    for _ in range(63):  # loose petals on the wind
+        x,y=rng.randrange(40,262),rng.randrange(62,124)
+        draw.line((x,y,x+1,y),rng.choice(p["petals"]))
+    return c.img
+
+
 def scene(lord, dark):
     c=Canvas()
     draw=ImageDraw.Draw(c.img)
@@ -163,3 +226,6 @@ if __name__=="__main__":
         for mode in ["light","dark"]:
             img=scene(lord,mode=="dark")
             img.resize((W*SCALE,H*SCALE),Image.NEAREST).save(os.path.join(OUT,f"scene-{lord}-{mode}.png"))
+    for mode in ["light","dark"]:
+        img=oath(mode=="dark")
+        img.resize((W*SCALE,H*SCALE),Image.NEAREST).save(os.path.join(OUT,f"oath-{mode}.png"))

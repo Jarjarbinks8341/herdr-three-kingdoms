@@ -247,6 +247,10 @@
         {
           "value": "map",
           "label": "Map · 天下地图"
+        },
+        {
+          "value": "oath",
+          "label": "Peach garden oath · 桃园结义"
         }
       ]
     },

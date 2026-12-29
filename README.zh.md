@@ -45,6 +45,10 @@ hc label t7 sanguo.role=guanyu
 
 ![刘备视角的天下地图](docs/map.png)
 
+选择**桃园结义**，可以看到刘备、关羽、张飞在桃树下设案焚香。分白天和夜晚两版，换主公时画面不变。
+
+![夜晚的桃园结义](backgrounds/three-kingdoms/oath-dark.png)
+
 空间徽章依次为桃园、虎牢关、卧龙岗、赤壁、长坂坡、铜雀台、五丈原。
 
 ## 安装
