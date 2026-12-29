@@ -9,10 +9,10 @@
 | 主公 | 麾下将士与角色 ID |
 | --- | --- |
 | 刘备 liubei | 关羽 guanyu、张飞 zhangfei、诸葛亮 zhugeliang、赵云 zhaoyun、马超 machao、魏延 weiyan、黄忠 huangzhong |
-| 曹操 caocao | 郭嘉 guojia、司马懿 simayi，以及五子良将：张辽 zhangliao、于禁 yujin、张郃 zhanghe、乐进 yuejin、徐晃 xuhuang |
+| 曹操 caocao | 郭嘉 guojia、司马懿 simayi、许褚 xuchu、典韦 dianwei、夏侯惇 xiahoudun，以及五子良将：张辽 zhangliao、于禁 yujin、张郃 zhanghe、乐进 yuejin、徐晃 xuhuang |
 | 孙权 sunquan | 周瑜 zhouyu、陆逊 luxun、吕蒙 lumeng、太史慈 taishici，以及六位虎臣：黄盖 huanggai、甘宁 ganning、程普 chengpu、周泰 zhoutai、凌统 lingtong、丁奉 dingfeng |
 
-主公默认刘备。系统优先挑选带助手的顶层智能体，其次是新出现的顶层 Claude Code。将士随机分配，阵营里还有空闲角色就不会重复。**孟获 menghuo** 和 **祝融夫人 zhurong** 不属于任何阵营，跟哪位主公都可能抽到。**吕布 lubu** 只在深色模式下参与抽选，切回浅色后仍会留任。重启保留角色，换主公会立即重新分配自动角色。许褚 xuchu、典韦 dianwei、夏侯惇 xiahoudun 暂时休整，不参与抽选，但仍可用标签指定。
+主公默认刘备。系统优先挑选带助手的顶层智能体，其次是新出现的顶层 Claude Code。将士随机分配，阵营里还有空闲角色就不会重复。**孟获 menghuo** 和 **祝融夫人 zhurong** 不属于任何阵营，跟哪位主公都可能抽到。**吕布 lubu** 只在深色模式下参与抽选，切回浅色后仍会留任。重启保留角色，换主公会立即重新分配自动角色。
 
 想让某位将士一直跟着你，可以跨阵营指定角色。下列命令分别在启动时和启动后指定，换主公也保留。
 

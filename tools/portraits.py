@@ -9,15 +9,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 GROUPS = {
     "蜀": "liubei guanyu zhangfei zhugeliang zhaoyun machao weiyan huangzhong",
-    "魏": "caocao guojia simayi zhangliao yujin zhanghe yuejin xuhuang",
+    "魏": "caocao guojia simayi xuchu dianwei xiahoudun",
+    "五子": "zhangliao yujin zhanghe yuejin xuhuang",
     "吴": "sunquan zhouyu luxun lumeng taishici",
     "虎臣": "huanggai ganning chengpu zhoutai lingtong dingfeng",
     "群雄": "menghuo zhurong lubu",
 }
-# Drawn like everyone else but kept out of the galleries: see BENCH in casting.js.
-BENCH = "xuchu dianwei xiahoudun"
-NAMES = dict(zip(" ".join([*GROUPS.values(),BENCH]).split(),
-    "刘备 关羽 张飞 诸葛亮 赵云 马超 魏延 黄忠 曹操 郭嘉 司马懿 张辽 于禁 张郃 乐进 徐晃 孙权 周瑜 陆逊 吕蒙 太史慈 黄盖 甘宁 程普 周泰 凌统 丁奉 孟获 祝融夫人 吕布 许褚 典韦 夏侯惇".split()))
+NAMES = dict(zip(" ".join(GROUPS.values()).split(),
+    "刘备 关羽 张飞 诸葛亮 赵云 马超 魏延 黄忠 曹操 郭嘉 司马懿 许褚 典韦 夏侯惇 张辽 于禁 张郃 乐进 徐晃 孙权 周瑜 陆逊 吕蒙 太史慈 黄盖 甘宁 程普 周泰 凌统 丁奉 孟获 祝融夫人 吕布".split()))
 
 # Ink, hair, hair light, deep skin to highlight, lip, robe shadow to light, trim, gold.
 KEYS = "ihHdsmlrabcetg"
@@ -46,6 +45,9 @@ PALETTES = {
     "luxun": "0f1218 26242c 5c5968 7d4c36 c08464 ecbd98 fde0c0 aa5248 27323f 44566a 6b8198 a9bccb 76828c c4d0d6",
     "lumeng": "0e1316 28231f 594b40 6e3f29 a9663f d69a6c f2c494 8f423a 14343a 22585c 3d8a88 92cdc4 4f7a74 b4d6c4",
     "taishici": "0e1115 2a211d 60493a 6c3a24 a65f3a d49264 f0be8e 95413a 1c3a2a 34674a 86b9cc dff3f4 8a6428 e3b84e",
+    "xuchu": "0c0f10 24201f 5a4a3e 6e3a28 a6623f d3935f efbf8c 8c3c36 1a2422 32433f 526a62 93aba0 8a6a34 c9b27a",
+    "dianwei": "0e0c0e 2a2020 5e4a44 6a3222 a45c3c d28d60 efbe90 8c3a34 1c1d24 353945 5c6472 a3adb9 8a5a26 e0aa48",
+    "xiahoudun": "0c0e14 23222a 53505c 74392a ab6243 d8946a f2c096 94403a 16171d 2b2d37 4c505e 8e94a4 b47a26 f2c458",
     "lubu": "0f0e10 24222a 5b5866 7a4028 b76f4a e5a678 fccfa2 a8453c 31291a 75653a b59c58 efe0a8 b8862c ffe07a",
     "menghuo": "120e0d 33221b 6a4a38 5e2c1c 8f4c2e b86d42 dd9a66 8c2f28 4a2a12 a8641f dd9738 f2c777 8a5a22 e9b94c",
     "zhurong": "100e12 3a3344 756d86 7a3f28 b0694a dc9a6e f5c79c b5352e 6b3d1a a86a2c d99c4a f0c983 9c6a24 f4c852",
@@ -1358,6 +1360,209 @@ def taishici(q):
     l("g",23,1,23,4)
 
 
+def xuchu(q):
+    p,l = q.p,q.l
+    # The Tiger Fool, as in the television drama: a riveted black-green helmet with a dark
+    # horsetail, a broad face tipped back to squint at you, a small goatee, big iron plates
+    # and a brass-collared shaft across his back. The tiger skin is for the nickname.
+    p("i",30,3,38,3,44,9,47,20,48,36,41,40,38,30,36,12)
+    p("#22222a",32,4,38,4,43,10,46,21,46,35,42,37,39,28,38,12)
+    for v in [(37,6,42,14,45,31),(39,15,43,33)]:
+        l("#4d4f5c",*v)
+    l("i",47,2,33,36,width=6)
+    l("#5d6672",47,2,33,36,width=4)
+    l("#aab4bb",46,2,33,33)
+    p("i",40,9,47,12,45,17,38,14)
+    p("t",41,10,46,12,44,16,39,13)
+    l("g",41,11,45,13)
+    # Plates
+    p("i",0,48,0,37,8,30,16,28,33,28,41,30,48,37,48,48)
+    p("a",0,48,0,38,8,31,16,29,33,29,41,31,48,38,48,48)
+    for row,y in enumerate((33,38,43)):
+        for x in range(-2+row%2*3,48,6):
+            if y>31+abs(x-22)//6-1:
+                q.draw.rectangle((x,y,x+4,y+3),fill=q.colors["b"])
+                l("c",x,y,x+4,y)
+                l("e",x+2,y+1,x+2,y+1)
+    # Tiger skin over one shoulder
+    p("i",0,33,7,28,14,28,17,33,14,40,16,48,0,48)
+    p("#b0661f",0,34,7,29,13,29,16,33,13,40,14,48,0,48)
+    p("#e29a3c",0,35,7,30,12,31,14,34,10,41,0,43)
+    for v in [(1,35,4,40),(6,31,9,37),(11,30,12,36),(0,43,6,44),(8,41,13,44),(3,47,8,46)]:
+        l("i",*v,width=2)
+    # Broad face, chin up
+    p("d",10,15,38,15,39,25,35,33,29,37,19,37,13,33,9,25)
+    p("s",11,15,37,15,37,25,33,32,28,36,20,36,14,32,11,25)
+    p("m",12,16,35,16,34,23,30,28,18,28,12,24)
+    p("l",16,15,31,15,28,18,19,18)
+    p("l",12,25,18,25,17,29,13,28)
+    p("l",30,25,35,25,33,29)
+    p("s",21,18,27,18,29,25,27,27,21,27,19,25)
+    p("l",23,18,25,18,26,24,22,24)
+    l("d",20,26,22,27,26,27,28,26)
+    l("d",15,27,17,30)
+    l("d",33,27,31,30)
+    # Squinting eyes under sparse brows
+    p("i",12,17,16,16,21,19,21,20,16,18,12,19)
+    p("i",36,17,32,16,27,19,27,20,32,18,36,19)
+    for x,end,gaze in [(13,20,17),(28,35,30)]:
+        l("#efdcc0",x+2,22,end-1,22)
+        l("i",x,21,end,21)
+        l("i",gaze,22,gaze+1,22)
+        l("d",x+1,23,end-1,23)
+        l("s",x+1,24,end-1,24)
+    # Thin moustache, open sneer and a goatee
+    l("i",22,28,17,29,15,31)
+    l("i",26,28,31,29,33,31)
+    p("i",19,30,29,30,28,33,20,33)
+    l("#f3e6cf",20,31,28,31)
+    l("r",21,32,27,32)
+    p("i",20,35,28,35,28,39,24,43,20,39)
+    p("h",21,36,27,36,27,39,24,41,21,38)
+    l("H",24,36,24,40)
+    # Helmet: riveted lames and wide cheek guards
+    p("i",7,18,8,10,14,3,22,-1,27,-1,35,3,41,10,42,18,42,29,38,35,35,31,37,20,24,13,11,20,13,31,10,35,6,29)
+    p("b",8,17,9,10,15,4,22,0,27,0,34,4,40,10,41,17,24,11)
+    p("c",10,12,15,5,21,1,20,5,14,12)
+    for v in [(18,1,15,12),(24,0,24,11),(31,1,34,12)]:
+        l("i",*v)
+    p("b",8,19,11,21,12,30,10,33,7,28)
+    p("b",37,21,41,19,41,28,38,33,36,30)
+    l("e",40,20,40,28)
+    p("c",8,16,24,11,41,16,41,19,24,14,8,19)
+    l("e",9,16,24,12,40,16)
+    for x,y in [(11,17),(16,15),(21,13),(28,13),(33,15),(38,17),(12,10),(20,8),(28,8),(37,10),(16,5),(28,3),(9,24),(9,29),(39,24),(39,30)]:
+        l("g",x,y,x,y)
+    # Chin cord
+    l("i",12,33,20,40,24,44)
+    l("i",37,34,29,40,24,44,24,48)
+
+
+def dianwei(q):
+    p,l = q.p,q.l
+    # Evil Come Again, who held the gate at Wancheng without armor: a shaven head, a scar, a
+    # thick beard, an iron gorget on bare shoulders, and his pair of eighty-catty halberds.
+    for m in (0,1):
+        f=lambda *v: [47-c if m and k%2==0 else c for k,c in enumerate(v)]
+        l("i",*f(5,8,5,48),width=5)
+        l("#4a3a34",*f(5,8,5,48),width=3)
+        l("g",*f(4,25,6,25))
+        l("t",*f(4,29,6,29))
+        p("i",*f(5,-3,9,5,8,12,2,12,1,5))
+        p("#aab5bd",*f(5,-1,7,5,6,11,4,11,3,5))
+        l("#f2f6f6",*f(5,0,5,10))
+        # Crescents to both sides of a gilt socket
+        p("i",*f(5,13,9,16,11,10,12,18,10,25,8,21,5,22))
+        p("i",*f(5,13,1,16,0,9,-3,18,0,26,2,21,5,22))
+        p("#aab5bd",*f(8,16,10,13,11,18,10,22,8,20))
+        p("#aab5bd",*f(2,16,0,11,-1,18,0,24,2,20))
+        l("#f2f6f6",*f(11,13,11,21))
+        l("#f2f6f6",*f(0,11,0,24))
+        p("t",*f(3,14,7,14,7,22,3,22))
+        l("g",*f(4,15,4,21))
+    # Bare shoulders and chest
+    p("i",0,48,1,39,8,33,16,30,32,30,40,33,46,39,48,48)
+    p("s",1,48,2,40,9,34,17,31,31,31,39,34,45,40,46,48)
+    p("m",4,47,4,41,10,36,15,38,12,44,9,48)
+    p("m",43,47,43,41,37,36,32,38,35,44,38,48)
+    p("l",5,41,9,37,12,38,7,42)
+    l("d",9,48,13,43)
+    l("d",38,48,34,43)
+    l("d",24,45,24,48)
+    # Iron gorget
+    p("i",12,33,18,30,31,30,36,33,37,39,30,44,24,47,18,44,11,39)
+    p("b",13,34,18,32,31,32,35,34,36,38,30,42,24,45,18,42,12,38)
+    p("c",13,35,17,34,19,41,13,38)
+    p("c",35,35,31,34,29,41,35,38)
+    p("a",18,34,30,34,28,41,24,43,20,41)
+    l("e",13,38,18,42,24,45,30,42,35,38)
+    for x,y in [(15,36),(17,39),(33,36),(31,39)]:
+        l("g",x,y,x,y)
+    p("t",22,41,26,41,26,44,24,46,22,44)
+    # Shaven crown over the common face
+    p("i",11,23,10,14,13,7,19,3,28,3,35,7,38,14,38,20,35,28,13,28)
+    p("d",12,22,11,14,14,8,20,4,28,4,34,8,37,14,37,19,34,24)
+    p("s",12,18,12,13,15,8,20,5,28,5,33,8,35,14,35,18)
+    p("m",13,17,13,13,16,8,20,6,27,6,31,9,32,16)
+    p("l",16,13,17,9,21,7,25,8,22,11,18,14)
+    soldier(p,l)
+    p("m",14,14,31,14,31,16,14,16)
+    l("d",16,14,20,13,27,13)
+    l("d",21,15,21,17)
+    p("i",11,16,15,15,21,19,21,21,15,19,11,19)
+    p("i",24,20,29,16,35,14,35,17,29,19,24,22)
+    l("i",25,21,31,21)
+    l("#6b2a20",29,9,31,19)
+    l("#ffd3ae",30,9,32,18)
+    l("l",29,23,31,28)
+    # Beard joining the sideburns
+    p("i",12,24,15,29,20,30,22,28,27,29,32,27,34,19,36,20,35,29,31,37,25,41,20,40,15,36,12,30)
+    p("h",14,29,19,32,22,30,26,31,31,30,34,25,33,31,30,36,25,39,20,38,16,35)
+    for x0,y0,x1,y1 in [(17,33,18,36),(21,34,21,38),(25,34,25,38),(29,33,28,37),(33,27,32,31)]:
+        l("H",x0,y0,x1,y1)
+    l("r",20,31,25,31)
+    l("i",19,30,25,30)
+
+
+def xiahoudun(q):
+    p,l = brushes(q,True)
+    # He pulled the arrow from his left eye and fought on. A black patch, a black helmet with
+    # heavy gilt brow and cheeks, a fawn plume, a blue cloak and the arrow, kept.
+    horsetail(p,l,"#6e4a2c","#b98a5c","#ecc795")
+    # The arrow, upright beside him
+    l("i",4,8,4,48,width=3)
+    l("#b98a52",4,8,4,48)
+    p("i",4,-1,8,7,5,11,3,11,0,7)
+    p("#cfd8dc",4,1,6,7,4,10,2,7)
+    l("#a3231f",2,5,6,8)
+    armor(p,l)
+    p("i",0,48,0,39,8,33,15,31,20,38,12,48)
+    p("i",48,48,48,39,40,33,33,31,28,38,36,48)
+    p("#1d4668",0,48,0,40,8,34,14,32,18,38,10,48)
+    p("#1d4668",48,48,48,40,40,34,34,32,30,38,38,48)
+    p("#2f6f9e",1,45,2,40,9,35,14,34,8,42)
+    p("#2f6f9e",47,45,46,40,39,35,34,34,40,42)
+    l("#74b2d6",3,40,9,35)
+    l("#74b2d6",45,40,39,35)
+    p("g",13,34,18,34,18,38,13,38)
+    p("g",30,34,35,34,35,38,30,38)
+    l("t",18,36,30,36)
+    soldier(p,l)
+    p("i",22,28,18,28,14,31,13,34,18,31,22,30,27,31,31,34,31,31,28,28,24,28)
+    l("h",16,30,20,29)
+    l("h",25,29,29,31)
+    l("d",19,31,25,31)
+    l("r",20,32,24,32)
+    p("i",18,34,26,34,27,38,23,45,19,40)
+    p("h",19,35,25,35,25,38,23,43,20,39)
+    l("H",21,35,22,41)
+    l("H",24,36,23,41)
+    p("i",31,27,34,24,34,30,30,35,29,33)
+    p("i",13,26,15,31,18,35,16,35,13,31)
+    # Patch over the left eye, its strap under the helmet
+    l("i",11,17,36,24,width=2)
+    p("i",12,18,20,18,21,22,18,25,14,25,12,22)
+    p("#2d2a33",13,19,19,19,20,22,17,24,14,24,13,22)
+    l("#6d6877",14,20,17,20)
+    l("s",23,20,24,22)
+    dome(p,l)
+    for v in [(15,9,19,5),(29,5,33,9)]:
+        l("e",*v)
+    # Gilt brow, cheek guards and a crest of horns
+    p("i",9,14,24,8,39,14,39,20,33,18,24,17,15,18,9,20)
+    p("t",10,15,24,9,38,15,38,19,33,17,24,15,15,17,10,19)
+    l("g",10,16,24,10,38,16)
+    l("#5e4014",11,19,16,17,24,16,33,17,37,19)
+    p("i",34,18,39,18,39,28,35,35,32,31,34,26)
+    p("t",35,19,38,19,38,28,35,33,33,31,35,26)
+    l("g",37,20,37,27,35,31)
+    p("i",9,19,14,20,14,26,11,28,9,25)
+    p("t",10,20,13,20,13,25,11,27,10,24)
+    p("i",16,3,20,8,24,5,28,8,32,3,31,11,24,17,17,11)
+    p("g",17,5,20,10,24,7,28,10,31,5,30,10,24,15,18,10)
+    p("#a3231f",23,9,25,9,25,12,24,13,23,12)
+
+
 def lubu(q):
     p,l = q.p,q.l
     # The Flying General, as in the television dramas: a tall fluted gold crown with a pin
@@ -1909,182 +2114,6 @@ def font(size):
     raise RuntimeError("A Chinese font is needed for the comparison labels")
 
 
-# Each row supplies a hair highlight, four flesh tones and four silk/metal tones.
-TONES = {
-    "xuchu": "524341 692d22 9e5030 d78049 fcb872 462134 792e25 af4326 d88541",
-    "dianwei": "473237 56251c 984c30 cd7347 f2ae70 292335 513e49 92503b dd9357",
-    "xiahoudun": "55404b 6c3629 a55c38 dd8b52 ffb575 241d36 472e54 744b74 a98baa",
-}
-for hero, tones in TONES.items():
-    hair, *colors = tones.split()
-    PALETTES[hero] = " ".join(["101017","282028",hair,*colors[:4],"922f2a",
-                                *colors[4:],"b57a34","ffdc83"])
-
-
-def shoulders(q, n):
-    p,l = q.p,q.l
-    p("a",0,47,2,41,15,33,18,28,31,28,35,34,46,40,47,48)
-    p("d",16,29,32,28,32,37,24,43,15,34)
-    p("s",17,30,21,35,27,38,23,41,16,35)
-    p("b",0,47,1,41,13,34,23,47)
-    p("c",0,44,4,39,13,35,9,40)
-    p("b",26,47,35,34,47,41,47,47)
-    p("c",33,42,37,35,45,40,39,39)
-    p("e",11,35,15,32,27,42,23,46)
-    p("c",20,47,32,32,36,35,28,47)
-    l("g",22,47,33,34,width=2)
-    if n in ("dianwei","xiahoudun"):
-        for x,d in [(0,1),(47,-1)]:
-            p("a",x,47,x,39,x+d*10,35,x+d*16,47)
-            p("c",x,40,x+d*9,36,x+d*13,41,x,44)
-            l("e",x,39,x+d*9,36,x+d*12,40,width=2)
-            l("t",x,46,x+d*13,43)
-    if n=="xuchu":
-        p("s",0,47,0,36,11,31,13,23,34,21,38,31,47,36,47,47)
-        p("m",0,46,0,38,10,32,18,38,27,42,11,40)
-        p("m",33,39,37,32,47,37,47,42,42,39)
-        p("d",12,31,21,36,32,31,28,40,24,43)
-        l("l",1,38,9,34,13,35,width=2)
-        l("d",8,41,19,43,24,47,30,43,40,41,width=2)
-
-# Face landmarks relative to the bridge of the nose. The near cheek is wider
-# on a turned face. Jaw width and chin height distinguish the younger men.
-# bridge x, eye y, left extent, right extent, chin y, jaw width, gaze
-FACES = {
-    "xuchu": (23,18,15,16,36,10,0),
-    "dianwei": (18,20,9,18,36,8,-1),
-    "xiahoudun": (24,19,14,14,36,8,0),
-}
-
-
-def face(q,n):
-    p,l = q.p,q.l
-    x,y,left,right,chin,jaw,gaze = FACES[n]
-    a,b=x-left,x+right
-    p("i",a-3,y+7,a-3,y-7,x-3,y-15,b+2,y-10,b+3,y+8,b-3,chin,x,chin+2,a+2,chin-2)
-    p("d",a,y-7,x,y-12,b,y-8,b,y+6,x+jaw,chin-2,x+2,chin+1,
-      x-3,chin+1,x-jaw,chin-2,a,y+6)
-    p("s",a+1,y-6,x,y-10,b-2,y-6,b-2,y+5,x+jaw-1,chin-3,
-      x+1,chin,x-4,chin-1,a+1,y+4)
-    p("m",a+2,y-7,x,y-9,b-4,y-7,b-4,y-3,x+1,y-1,x+4,y+4,
-      x+3,chin-3,x-2,chin-1,x-jaw+1,chin-5,a+2,y+4)
-    p("l",a+4,y-6,x,y-8,x+3,y-5,x-2,y-3,a+4,y-3)
-    p("m",x+2,y+2,b-3,y+1,b-4,y+5,x+4,y+6)
-    p("l",a+2,y+2,x-4,y+2,a+5,y+5)
-    for ear in ([a-2] if gaze>0 else [b] if gaze<0 else [a-2,b]):
-        p("s",ear,y,ear+2,y+1,ear+2,y+7,ear,y+8,ear-1,y+4)
-        l("d",ear,y+2,ear+1,y+4,ear,y+5)
-    nose=x+(1 if gaze>0 else -1 if gaze<0 else 0)
-    p("s",x,y-1,nose+3,y+5,nose,y+7,nose-2,y+5)
-    l("l",x-1,y+1,nose-2,y+5,nose,y+5)
-    l("d",nose-2,y+6,nose+1,y+6,nose+2,y+5)
-    if n=="xuchu":
-        p("s",7,18,8,10,13,5,20,3,28,3,36,6,40,13,39,23,33,15,11,17)
-        p("m",9,16,10,10,16,5,26,4,34,7,35,12,29,15,20,13)
-        p("l",11,12,15,7,24,5,28,7,19,8)
-        l("d",15,13,21,12,29,13)
-        p("d",9,20,14,25,12,31,9,27)
-        l("d",13,28,18,32,26,33,33,29,width=2)
-        l("s",16,35,27,36,32,34,width=2)
-
-
-def features(q,n,state):
-    p,l=q.p,q.l
-    x,y,left,right,chin,jaw,gaze=FACES[n]
-    wide=n=="xuchu"
-    for side,w in [(-1,left),(1,right)]:
-        if side==1 and n=="xiahoudun":
-            continue
-        inner=x+side*2
-        outer=x+side*(w-2)
-        mid=(inner+outer)//2
-        slant=3 if n=="dianwei" else 2
-        rise={"blocked":-2,"work":1,"2":1,"done":-1}.get(state,0)
-        weight=3 if n in ("dianwei","xuchu") else 2
-        l("i",outer,y-2-slant,mid,y-3,inner,y-2+rise,width=weight)
-        if state.startswith("idle"):
-            l("h",outer,y,mid,y+1,inner,y,width=2)
-            continue
-        if state=="done":
-            l("i",inner,y+1,mid,y-1,outer,y,width=2)
-            continue
-        radius=2 if wide or state=="blocked" else 1
-        pupil=max(min(inner,outer)+1,min(max(inner,outer)-1,mid+gaze))
-        if wide:
-            q.draw.ellipse((mid-3,y-2,mid+3,y+2),fill="#ffe7bf",outline=q.colors["i"])
-        else:
-            p("#ffe4b2",inner,y,mid,y-radius,outer,y-1,mid,y+radius)
-        if not wide:
-            l("#ffe4bc",inner,y+1,outer-side,y)
-        l("i",inner,y,mid,y-radius,outer,y-1)
-        l("i",pupil,y-1,pupil,y+radius,width=3 if wide else 2)
-        if wide:
-            l("#fff1be",pupil,y-1,pupil,y-1)
-            l("#ffe7b9",mid-2,y,mid-2,y+1)
-            l("#ffe7b9",mid+2,y,mid+2,y+1)
-        if state in ("work","2"):
-            l("h",inner,y,outer,y-1)
-    if n=="xiahoudun":
-        l("i",10,12,32,19,40,18,width=2)
-        l("H",11,11,31,17)
-        if state in ("", "work", "2"):
-            l("l",15,20,21,20)
-            l("i",18,18,18,20,width=2)
-        p("i",26,17,36,16,35,22,32,24,27,22)
-        l("H",28,18,34,17)
-        l("#97878c",28,21,31,23,35,21)
-        l("d",32,24,35,29)
-    lip=y+9
-    smile={"blocked":-2,"done":2,"work":-1,"2":-1}.get(state,0)
-    l("r",x-4,lip,x+1,lip+1,x+4,lip-smile)
-    l("d",x-4,lip,x,lip,x+4,lip-smile)
-    if state=="done":
-        p("#ffe4bd",x-4,lip-1,x+4,lip-smile,x+2,lip+1,x-2,lip+1)
-    if state=="blocked":
-        l("i",x-2,lip+1,x,lip,x+2,lip+1,width=2)
-
-
-def whiskers(q,n):
-    p,l=q.p,q.l
-    x,y,left,right,chin,jaw,gaze=FACES[n]
-    if n=="xuchu":
-        l("h",15,31,21,33,26,33,31,31,width=2)
-        return
-    else:
-        end={"dianwei":37,"xiahoudun":40}[n]
-        p("i",x-left+1,y+4,x-6,y+10,x,y+12,x+6,y+10,x+right-2,y+3,
-          x+right-4,chin,x+3,end-2,x-1,end,x-jaw,chin+1)
-        l("H",x-5,chin-2,x-2,end-3,width=2)
-        l("H",x+6,chin-3,x+3,end-5)
-    for sign in (-1,1):
-        l("i",x+sign,y+7,x+sign*4,y+7,x+sign*8,y+9,width=2)
-
-
-def headgear(q,n):
-    p,l=q.p,q.l
-    if n=="dianwei":
-        p("i",6,19,7,8,14,5,17,2,27,5,37,5,36,8,41,11,38,26,34,17,22,10,12,13)
-        p("H",9,10,20,5,34,9,19,7)
-        l("t",7,12,18,9,37,14,width=4)
-        l("a",7,12,18,9,37,14)
-    elif n=="xiahoudun":
-        p("i",7,29,5,11,14,6,17,2,30,2,32,6,40,11,39,25,36,17,22,9,12,16)
-        l("H",10,11,20,5,29,5)
-        p("b",4,8,25,10,40,8,38,14,24,12,8,15)
-        l("c",7,10,23,11,39,9,width=2)
-        p("c",38,9,46,6,41,11,46,16,38,14)
-
-
-def props(q,n):
-    p,l=q.p,q.l
-    if n=="dianwei":
-        for x in (4,43):
-            l("t",x,14,x,38,width=2)
-            p("#b9c6c7",x,5,x-2,14,x+2,14)
-            l("#8994a3",x-3,11,x-3,17,x+3,17,x+3,11,width=2)
-            l("#f5c577",x-2,19,x+2,19,width=2)
-
-
 def expression(q,n,state):
     if not state:
         return
@@ -2094,7 +2123,8 @@ def expression(q,n,state):
           "zhugeliang":[(14,20,19),(25,20,31)],"zhaoyun":[(17,20,22),(28,20,33)],"weiyan":[(17,21,22),(28,21,33)],"machao":[(14,22,20),(25,22,31)],"huangzhong":[(14,21,20),(25,21,31)],
           "menghuo":[(13,21,18),(29,21,34)],"lubu":[(14,21,20),(25,21,31)],
           **dict.fromkeys((*FACING_LEFT,"zhurong","guojia","simayi"),[(14,21,20),(25,21,31)]),
-          **dict.fromkeys(FACING_RIGHT,[(27,21,33),(16,21,22)])}[n]
+          **dict.fromkeys(FACING_RIGHT,[(27,21,33),(16,21,22)]),
+          "xuchu":[(13,21,20),(28,21,35)],"xiahoudun":[(16,21,22)]}[n]  # one eye under the patch
     for x,y,end in eyes:
         mid=(x+end)//2
         p("m",x,y-1,end,y-1,end,y+2,x,y+2)
@@ -2116,6 +2146,10 @@ def expression(q,n,state):
             l("r",left+1,32,left+5,32)
         elif n=="menghuo":
             pass  # he is laughing already
+        elif n=="xuchu":
+            p("i",18,30,30,30,28,35,20,35)
+            p("#fff0d6",19,31,29,31,27,33,21,33)
+            l("r",22,34,26,34)
         elif n=="guojia":
             l("d",18,29,20,31,25,31,27,28)
             l("#fff0d6",20,30,25,30)
@@ -2163,31 +2197,23 @@ def expression(q,n,state):
 
 
 # Who shares the build of soldier(), by the way they face: their eyes and grin match.
-FACING_LEFT=("yujin","zhanghe","xuhuang","huanggai","ganning","zhoutai","dingfeng","zhouyu","lumeng")
-FACING_RIGHT=("zhangliao","yuejin","chengpu","lingtong","luxun","taishici")
+FACING_LEFT=("yujin","zhanghe","xuhuang","huanggai","ganning","zhoutai","dingfeng","zhouyu","lumeng","dianwei")
+FACING_RIGHT=("zhangliao","yuejin","chengpu","lingtong","luxun","taishici","xiahoudun")
 
-# Officers with a drawing of their own; the rest are built from shared parts.
 DRAWN={f.__name__:f for f in (liubei,guanyu,zhugeliang,zhaoyun,machao,weiyan,huangzhong,
                              caocao,zhangliao,yujin,zhanghe,yuejin,xuhuang,sunquan,
                              huanggai,ganning,chengpu,zhoutai,lingtong,dingfeng,menghuo,zhurong,lubu,
                              guojia,simayi,
-                             zhouyu,luxun,lumeng,taishici)}
+                             zhouyu,luxun,lumeng,taishici,xuchu,dianwei,xiahoudun)}
 
 
 def paint(n,state,rare):
     q=Portrait(n)
-    if n in DRAWN:
+    if n=="zhangfei":
+        zhangfei(q,state)  # his whole face changes
+    else:
         DRAWN[n](q)
         expression(q,n,state)
-    elif n=="zhangfei":
-        zhangfei(q,state)
-    else:
-        shoulders(q,n)
-        face(q,n)
-        headgear(q,n)
-        features(q,n,state)
-        whiskers(q,n)
-        props(q,n)
     if rare:
         # Recolor fabric, leaving skin, hair and facial features untouched.
         gold=dict(zip("abcetg",["#55331b","#93521b","#d58d27","#ffe183","#f7bb36","#fff5bd"]))
@@ -2197,14 +2223,6 @@ def paint(n,state,rare):
                 pixel=q.image.getpixel((x,y))
                 if pixel in lookup:
                     q.image.putpixel((x,y),lookup[pixel])
-        # Uncovered heads, dark caps and white hair keep their silhouette.
-        if n in ("xiahoudun","dianwei","xuchu"):
-            if n=="xuchu":
-                q.l("#ffdc73",3,37,12,45,22,47,width=2)
-                q.l("#ffdc73",44,37,35,45,26,47,width=2)
-            else:
-                q.l("#ffdf77",11,12,23,9,34,11,width=2)
-                q.l("#d98b20",5,40,10,37,17,44,width=2)
     if state in ("2","idle-2"):
         # A one-pixel lift or nod. The frame stays stationary.
         dy=-1 if state=="2" else 1

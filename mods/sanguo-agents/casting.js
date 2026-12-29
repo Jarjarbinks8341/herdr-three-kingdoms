@@ -1,15 +1,13 @@
 export const CAMPS = {
   liubei: ["guanyu", "zhangfei", "zhugeliang", "zhaoyun", "machao", "weiyan", "huangzhong"],
-  caocao: ["guojia", "simayi", "zhangliao", "yujin", "zhanghe", "yuejin", "xuhuang"],
+  caocao: ["guojia", "simayi", "xuchu", "dianwei", "xiahoudun",
+    "zhangliao", "yujin", "zhanghe", "yuejin", "xuhuang"],
   sunquan: ["zhouyu", "luxun", "lumeng", "taishici",
     "huanggai", "ganning", "chengpu", "zhoutai", "lingtong", "dingfeng"],
 };
 // They serve no lord and may turn up under any of them. Lü Bu only comes at night.
 export const OUTSIDERS = ["menghuo", "zhurong", "lubu"];
-// Resting for now: never drawn, but a label still calls them. To bring one back, move the
-// name into a camp above.
-export const BENCH = ["xuchu", "dianwei", "xiahoudun"];
-export const HEROES = [...Object.keys(CAMPS), ...Object.values(CAMPS).flat(), ...OUTSIDERS, ...BENCH];
+export const HEROES = [...Object.keys(CAMPS), ...Object.values(CAMPS).flat(), ...OUTSIDERS];
 export const ROLE_LABEL = "sanguo.role";
 export const RARE_CHANCE = 0.1;
 
