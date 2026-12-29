@@ -9,7 +9,7 @@ const OWN_FILE = /\.(mp3|m4a|aac|wav|aiff?|flac)$/i;
 // Each lord's tunes, played in turn.
 export const TRACKS = {
   liubei: ["liubei", "longzhong"],
-  caocao: ["caocao"],
+  caocao: ["caocao", "guanhai", "duange"],
   sunquan: ["sunquan"],
 };
 export const VOLUMES = { soft: 0.15, normal: 0.4 };

@@ -1,4 +1,4 @@
-"""Composes and renders the three background tracks: original pentatonic tunes, no samples.
+"""Composes and renders the background tracks: original pentatonic tunes, no samples.
 
 uv run --no-project --with numpy --with scipy python tools/music.py   (needs ffmpeg)
 """
@@ -124,7 +124,7 @@ class Score:
                     f":offset={m['target_offset']}"
                 )
             else:
-                # One loudness for all three, so changing lords never jumps in volume.
+                # One loudness for all of them, so changing lords never jumps in volume.
                 af = "loudnorm=I=-20:TP=-2:LRA=11"
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav.name, "-af", af,
                             "-ar", str(RATE), "-c:a", "aac", "-b:a", "96k", "-map_metadata", "-1", str(OUT / f"{name}.m4a")], check=True)

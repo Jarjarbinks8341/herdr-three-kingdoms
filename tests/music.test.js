@@ -51,14 +51,21 @@ test("a lord's tunes take turns, and a pause goes on with the next", async () =>
   assert.equal(played().at(-1), "longzhong.m4a");
 });
 
-test("a track loops, and asking again for the same one changes nothing", async () => {
+test("Cao Cao's three tunes go round in order", async () => {
   const { player, finish, played } = fake();
-  const want = { track: "caocao", volume: 0.4 };
+  player.want({ track: "caocao", volume: 0.4 }); await settle();
+  for (let i = 0; i < 3; i++) await finish(90000);
+  assert.deepEqual(played(), ["caocao.m4a", "guanhai.m4a", "duange.m4a", "caocao.m4a"]);
+});
+
+test("a lone track loops, and asking again for the same one changes nothing", async () => {
+  const { player, finish, played } = fake();
+  const want = { track: "sunquan", volume: 0.4 };
   player.want(want); await settle();
   player.want({ ...want }); await settle();
-  assert.deepEqual(played(), ["caocao.m4a"]);
+  assert.deepEqual(played(), ["sunquan.m4a"]);
   await finish(60000);
-  assert.deepEqual(played(), ["caocao.m4a", "caocao.m4a"]);
+  assert.deepEqual(played(), ["sunquan.m4a", "sunquan.m4a"]);
 });
 
 test("a new lord ends the old track, and silence starts nothing", async () => {
