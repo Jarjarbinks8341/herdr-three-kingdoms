@@ -21,6 +21,7 @@ KEYS = "ihHdsmlrabcetg"
 PALETTES = {
     "liubei": "141416 2b2729 5d5350 864832 bc7551 e2a677 f6cf9b a6352e 3b4430 6b7450 969b6c c0c08c 8d7a4c ddd0a0",
     "guanyu": "090e12 242b32 475055 652119 983728 d35731 ff9959 752020 0b2925 146445 35915c 62a46c b4803a f4c666",
+    "sunquan": "14100f 5a2a20 96503a 803f30 b86a4a df9e70 f6c795 9c3a34 3a1230 6a1c4e 97306c c98aa8 b5822f f2cf7c",
     "caocao": "0b0c14 2c2a30 57525a 743f32 b56f4a dc9a68 f5c08c 90392d 5a141b a81f24 d93a30 f0704a 9c6a35 eac074",
 }
 
@@ -265,6 +266,87 @@ def caocao(q):
     l("#ffd98a",23,3,24,3)
 
 
+def sunquan(q):
+    p,l = q.p,q.l
+    # Court dress as in the classic television dramas: a tall black crown, auburn hair and
+    # full beard, knitted brows, and a plum silk robe with an embroidered collar.
+    p("a",0,48,0,42,10,35,16,29,33,28,39,34,47,41,48,48)
+    p("b",0,48,1,42,11,36,19,48)
+    p("b",29,48,36,33,46,41,48,48)
+    p("c",1,46,3,41,11,36,8,42)
+    p("c",37,35,46,41,47,46,41,41)
+    # A white crane on one shoulder, a red one on the other
+    l("#efe6da",3,46,4,43,7,41,10,42,11,45)
+    l("#efe6da",6,44,8,45)
+    p("#c8322f",38,38,43,39,45,43,40,43)
+    l("#efe6da",40,42,41,40,43,41)
+    # Neck and the black collar with gilt clouds
+    p("d",17,29,32,28,31,36,24,42,18,36)
+    p("i",12,33,17,30,28,48,17,48)
+    p("i",37,32,32,29,22,46,24,48,32,48)
+    l("t",12,34,18,48)
+    l("t",37,33,31,48)
+    for x,y in [(15,36),(17,40),(20,44),(33,35),(31,39),(28,43)]:
+        l("g",x,y,x+1,y-1,x+2,y,x+1,y+1)
+        l("e",x+1,y,x+1,y)
+    l("e",17,31,23,43)
+    l("e",32,30,25,43)
+    # Hair drawn up under the crown
+    p("i",11,24,10,15,13,10,18,7,31,7,36,10,38,15,37,25,34,28,14,28)
+    p("h",12,23,11,15,14,11,18,8,31,8,35,11,37,15,36,22,33,14,28,11,20,11,15,14,14,24)
+    for x0,x1 in [(14,19),(18,21),(24,24),(30,28),(34,30)]:
+        l("H",x0,11,x1,8)
+    # The near ear
+    p("s",12,19,10,18,9,20,10,26,12,28,14,26)
+    l("l",10,20,11,24)
+    l("d",12,21,12,25)
+    # A broad face turned a little to the right
+    p("d",14,15,18,12,31,12,35,16,36,24,33,31,28,37,20,37,15,31,13,24)
+    p("s",14,16,18,13,31,13,34,17,35,24,32,30,27,35,20,35,16,30,14,24)
+    p("m",16,16,20,13,31,13,33,17,33,23,31,28,26,33,20,30,16,26)
+    p("l",20,15,24,13,30,13,30,15,25,17)
+    p("l",16,24,21,24,20,27,17,27)
+    p("l",29,24,33,23,32,26,30,27)
+    # Nose, and the frown that pulls everything together
+    p("s",25,19,24,25,23,27,27,28,29,26,27,24)
+    l("l",27,19,28,25,width=2)
+    l("d",23,27,26,28,29,27)
+    l("d",24,16,24,19)
+    l("d",27,16,27,19)
+    l("s",20,16,23,17)
+    l("s",28,17,31,16)
+    l("i",15,18,18,16,21,17,23,19)
+    l("i",16,18,18,17,21,18)
+    l("i",28,19,30,17,33,15,35,16)
+    l("i",29,18,31,17,34,16)
+    for x,end,gaze in [(16,22,20),(28,34,32)]:
+        l("#ffe9cc",x+1,22,end-1,22)
+        l("i",x,21,x+2,21,end,21)
+        l("#1d6b52",gaze,22,gaze,22,width=2)
+        l("i",gaze,21,gaze,21,width=2)
+        l("s",x+1,23,end-1,23)
+    # An auburn beard from ear to ear
+    p("i",13,24,14,24,17,30,21,33,29,33,33,29,35,24,36,25,35,33,31,39,25,43,19,40,15,34)
+    p("h",14,25,17,31,21,34,29,34,33,30,35,26,34,33,30,38,25,42,20,39,16,33)
+    for x0,y0,x1,y1 in [(16,32,19,37),(19,35,22,40),(24,35,24,41),(28,35,27,40),(31,33,29,37),(33,30,32,34)]:
+        l("H",x0,y0,x1,y1)
+    p("h",18,31,20,29,25,28,27,28,31,29,33,31,30,31,26,30,21,31)
+    l("H",20,30,24,29)
+    l("H",28,29,31,30)
+    l("r",22,32,29,32)
+    l("m",23,33,28,33)
+    # Tall black crown, stepping up at the back
+    p("i",15,10,15,6,17,5,16,0,33,0,33,5,35,6,34,10)
+    p("#2d2a33",18,5,18,1,31,1,31,5)
+    p("#2d2a33",17,7,33,7,32,9,17,9)
+    l("#55505f",20,1,20,4)
+    l("#55505f",28,1,28,4)
+    p("t",22,9,22,4,24,2,26,2,28,4,28,9)
+    l("g",24,3,24,8,width=2)
+    l("#7ab59a",25,5,25,6)
+    l("g",16,10,33,10)
+
+
 def font(size):
     for path in ["/System/Library/Fonts/STHeiti Medium.ttc",
                  "/System/Library/Fonts/Hiragino Sans GB.ttc",
@@ -288,7 +370,6 @@ TONES = {
     "zhangliao": "44404c 733123 ab5739 db8854 fbc488 102445 254b89 457db3 98d6f4",
     "xiahoudun": "55404b 6c3629 a55c38 dd8b52 ffb575 241d36 472e54 744b74 a98baa",
     "simayi": "b1b2aa 74432f a36e51 cb9265 edc497 222531 434553 707787 a0adba",
-    "sunquan": "965170 763829 ac5837 db834d f6ba7b 521829 9c292a ca4630 f38446",
     "zhouyu": "4c3840 804334 b96849 e8a079 ffd4a2 5a1828 9e2331 e34631 ffad74",
     "luxun": "563d38 6c3429 984630 df7a3d ffd179 48243a 753331 b44523 f77b25",
     "lumeng": "454041 71332a a5573a cf8255 f5b67b 12313b 20525a 318384 91c4b2",
@@ -345,7 +426,7 @@ FACES = {
     "guojia": (19,21,7,16,36,4,-1), "xuchu": (23,18,15,16,36,10,0),
     "dianwei": (18,20,9,18,36,8,-1), "zhangliao": (27,20,15,10,35,6,1),
     "xiahoudun": (24,19,14,14,36,8,0), "simayi": (15,20,6,18,34,5,-2),
-    "sunquan": (23,19,12,14,35,7,0), "zhouyu": (29,19,15,7,35,4,1),
+    "zhouyu": (29,19,15,7,35,4,1),
     "luxun": (22,22,10,12,37,4,-1), "lumeng": (20,20,9,15,36,7,-1),
     "ganning": (27,19,16,10,36,7,1), "taishici": (25,18,14,11,34,6,0),
     "huanggai": (27,21,16,9,35,7,1), "lubu": (24,23,13,13,37,6,0),
@@ -445,14 +526,11 @@ def features(q,n,state):
         if not wide:
             l("#ffe4bc",inner,y+1,outer-side,y)
         l("i",inner,y,mid,y-radius,outer,y-1)
-        l("#207755" if n=="sunquan" else "i",pupil,y-1,pupil,y+radius,width=3 if wide or n=="sunquan" else 2)
+        l("i",pupil,y-1,pupil,y+radius,width=3 if wide else 2)
         if wide:
             l("#fff1be",pupil,y-1,pupil,y-1)
             l("#ffe7b9",mid-2,y,mid-2,y+1)
             l("#ffe7b9",mid+2,y,mid+2,y+1)
-        if n=="sunquan":
-            l("#42b88b",mid-1,y,mid+1,y,width=2)
-            l("i",mid,y,mid,y+1)
         if state in ("work","2"):
             l("h",inner,y,outer,y-1)
     if n=="xiahoudun":
@@ -481,7 +559,7 @@ def whiskers(q,n):
     x,y,left,right,chin,jaw,gaze=FACES[n]
     if n in ("zhouyu","guojia","luxun","zhaoyun","machao","ganning","lubu"):
         return
-    color={"huangzhong":"#ded3af","huanggai":"#9b9694","sunquan":"#542844"}.get(n,"i")
+    color={"huangzhong":"#ded3af","huanggai":"#9b9694"}.get(n,"i")
     if n=="zhangfei":
         for i in range(7,42,4):
             p("i",i,25,i-4,34,i,32,i+2,40,i+6,29)
@@ -506,7 +584,7 @@ def whiskers(q,n):
         p("i",12,31,18,32,25,26,20,34,10,41)
         l("H",18,33,13,38)
     else:
-        end={"taishici":47,"huangzhong":47,"huanggai":42,"sunquan":43,
+        end={"taishici":47,"huangzhong":47,"huanggai":42,
              "dianwei":37,"weiyan":37,"lumeng":38,"xiahoudun":40}[n]
         p(color,x-left+1,y+4,x-6,y+10,x,y+12,x+6,y+10,x+right-2,y+3,
           x+right-4,chin,x+3,end-2,x-1,end,x-jaw,chin+1)
@@ -620,16 +698,6 @@ def headgear(q,n):
         l("c",13,5,15,10,width=2)
         l("t",7,14,16,11,35,14)
         l("H",32,15,35,20,34,26,width=2)
-    elif n=="sunquan":
-        p("i",8,19,9,10,21,6,37,9,39,23,34,15,24,11,13,14)
-        p("t",12,5,33,5,31,11,15,13)
-        p("g",8,3,36,2,40,5,10,7)
-        p("b",19,6,26,6,26,11,19,11)
-        l("g",10,13,23,10,37,12,width=2)
-        for x in (6,39):
-            l("t",x,5,x,18)
-            for y in (7,12,17):
-                l("g",x,y,x,y+1,width=2)
     elif n=="zhouyu":
         p("i",2,44,7,25,9,10,17,6,19,1,29,2,32,6,38,11,39,29,43,38,36,34,34,15,26,10,17,16,16,32,11,43,10,35)
         l("H",14,12,11,22,11,31,7,39,width=2)
@@ -727,7 +795,7 @@ def expression(q,n,state):
     if not state or (n=="guanyu" and not state.startswith("idle")):
         return
     p,l=q.p,q.l
-    eyes={"liubei":[(13,21,19),(25,21,31)],"caocao":[(14,21,20),(26,21,32)],
+    eyes={"liubei":[(13,21,19),(25,21,31)],"caocao":[(14,21,20),(26,21,32)],"sunquan":[(16,21,22),(28,21,34)],
           "guanyu":[(10,19,14),(18,19,25)]}[n]
     for x,y,end in eyes:
         mid=(x+end)//2
@@ -747,6 +815,10 @@ def expression(q,n,state):
             l("i",18,30,16,28)
             l("i",28,30,30,28)
             l("#ffe4bd",20,32,26,32)
+        elif n=="sunquan":
+            l("h",18,30,17,28)
+            l("h",32,30,33,28)
+            l("#ffe9cc",22,32,29,32)
         else:
             l("d",16,29,18,31)
             l("d",28,29,26,31)
@@ -759,6 +831,8 @@ def paint(n,state,rare):
         liubei(q)
     elif n=="caocao":
         caocao(q)
+    elif n=="sunquan":
+        sunquan(q)
     elif n=="guanyu":
         guanyu(q,"working" if state in ("work","2") else state)
     else:
@@ -768,7 +842,7 @@ def paint(n,state,rare):
         features(q,n,state)
         whiskers(q,n)
         props(q,n)
-    if n in ("liubei","caocao","guanyu"):
+    if n in ("liubei","caocao","sunquan","guanyu"):
         expression(q,n,state)
     if rare:
         # Recolor fabric, leaving skin, hair and facial features untouched.

@@ -10,12 +10,12 @@ LOOKS = {
                 glow="#f3c297", rock=("#b9c39a", "#54786a"), far="#5f9c94", leaf=["#e58f8c", "#f3b5a8", "#cf6f74"],
                 pine="#3f7560", text="#5a5146", seal="#bf4431", roof="#3f6f6c", tile="#8dbba8", wood="#b5493a", wall="#f0dcae",
                 light="#f7e7b8", stone="#d3c9a8", hull="#7a5240", deck="#c98a55", sail="#c2503c", rib="#8f3a32", gold="#d9a441",
-                robe="#b23a35", cloak="#3f7a72", skin="#e8bd95", beard="#6b4468", hair="#33292f"),
+                robe="#7d2658", cloak="#a5447c", skin="#e8bd95", beard="#7a3b27", hair="#5c2c20", cap="#2a262f"),
     True: dict(sky=("#0a1420", "#1b3038"), sea=("#203a42", "#0f1f28"), ink="#4f7a7c", foam="#7f9c9c", orb="#b3a785",
                glow="#33484c", rock=("#33483f", "#101a1a"), far="#234247", leaf=["#7a3f4c", "#935260", "#5d3240"],
                pine="#1c3a32", text="#93917f", seal="#8e362c", roof="#1b3034", tile="#3c5a58", wood="#6e2d28", wall="#7d5a30",
                light="#c98f45", stone="#3b443f", hull="#2b1f1e", deck="#4d3526", sail="#7c302a", rib="#4f2222", gold="#a8803a",
-               robe="#7f2a28", cloak="#24504c", skin="#a5825f", beard="#4a3048", hair="#120e14"),
+               robe="#5a1d42", cloak="#74305a", skin="#a5825f", beard="#5a2c1e", hair="#3a1c15", cap="#15121a"),
 }
 
 
@@ -69,7 +69,7 @@ class River(sea.Scroll):
         d.ellipse((cx - 2, y - 15, cx + 3, y - 11), p["gold"])
 
     def lord(self, x, y):
-        """Sun Quan from the side: gold crown, violet beard, a bow on his back."""
+        """Sun Quan from the side: tall black crown, auburn beard, plum robe, a bow on his back."""
         p, d = self.p, self.draw
         q = lambda pts: [(x + a, y + b) for a, b in pts]
         d.polygon(q([(0, -33), (9, -31), (17, -22), (25, -14), (21, -9), (26, -3), (12, -1), (4, -12)]), p["cloak"])
@@ -83,11 +83,13 @@ class River(sea.Scroll):
         d.polygon(q([(-5, -29), (1, -28), (-6, -23), (-15, -24), (-15, -27)]), p["robe"])  # arm raised to the fleet
         d.rectangle((x - 18, y - 27, x - 16, y - 25), p["skin"])
         d.rectangle((x - 6, y - 41, x + 3, y - 33), p["skin"])
-        d.polygon(q([(-7, -35), (-1, -35), (-3, -26), (-7, -27)]), p["beard"])
+        d.polygon(q([(-7, -36), (0, -35), (2, -38), (3, -33), (0, -28), (-5, -26), (-7, -29)]), p["beard"])
+        d.line(q([(-6, -39), (-4, -39)]), p["hair"])
         d.point((x - 5, y - 38), "#2f7a68" if not self.dark else "#3f8a78")
-        d.rectangle((x + 1, y - 42, x + 4, y - 34), p["hair"])
-        d.line(q([(-6, -42), (3, -42)]), p["hair"])
-        d.polygon(q([(-5, -43), (4, -43), (4, -48), (1, -45), (-1, -49), (-3, -45), (-5, -48)]), p["gold"])
+        d.polygon(q([(-6, -42), (3, -43), (5, -40), (4, -33), (2, -33), (1, -40), (-6, -41)]), p["hair"])
+        d.polygon(q([(-4, -43), (3, -43), (4, -47), (2, -48), (2, -52), (-4, -52)]), p["cap"])
+        d.line(q([(-4, -43), (3, -43)]), p["gold"])
+        d.line(q([(-3, -49), (-3, -44)]), p["gold"])
 
     def ship(self, x, y, s, way=1):
         """A towered warship: walled decks, a battened red sail and a pennant. (x, y) is its waterline."""
