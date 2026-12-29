@@ -30,6 +30,7 @@ python3 tools/scenes.py
 python3 tools/halftone.py
 python3 tools/map.py
 python3 tools/sea.py
+python3 tools/river.py
 node --test tests/*.test.js
 for mod in mods/sanguo-*; do herdr-app check "$mod"; done
 ```
@@ -45,7 +46,7 @@ The third Backdrop choice, **Map · 天下地图**, shows an original map of Chi
 
 ![Map preview](docs/map.png)
 
-`tools/sea.py` paints Viewing the sea on a finer 600×350 grid, scaled 4×, and needs a Chinese font for its inscription. Each 300×175 scene scales 8× with nearest-neighbor sampling. Keep the party low and right and important features inside the central crop. The spaces mod resolves `scene-<lord>-<appearance>.png`, `map-<lord>-<appearance>.png`, `oath-<appearance>.png`, `sea-<appearance>.png` or the shared glow in `backdrop.js`. It checks the active layout before updating it. All eighteen images must keep terminal text at 4.5:1 after blending at 0.5 opacity, allowing at most 1% outliers. Panel foreground and muted text require 4.5:1, dim and accent 3:1.
+`tools/sea.py` and `tools/river.py` paint on a finer 600×350 grid, scaled 4×, and need a Chinese font for the inscriptions. Each 300×175 scene scales 8× with nearest-neighbor sampling. Keep the party low and right and important features inside the central crop. The spaces mod resolves `scene-<lord>-<appearance>.png`, `map-<lord>-<appearance>.png`, `oath-<appearance>.png`, `sea-<appearance>.png`, `river-<appearance>.png` or the shared glow in `backdrop.js`. It checks the active layout before updating it. All twenty images must keep terminal text at 4.5:1 after blending at 0.5 opacity, allowing at most 1% outliers. Panel foreground and muted text require 4.5:1, dim and accent 3:1.
 
 ## Packaging and manual checks
 

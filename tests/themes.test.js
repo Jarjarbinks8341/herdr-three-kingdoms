@@ -56,24 +56,42 @@ function pixels(path) {
 }
 
 const LORDS = ["liubei", "caocao", "sunquan"];
-const BACKDROPS = ["scene", "glow", "map", "oath", "sea"];
+const BACKDROPS = ["scene", "glow", "map", "oath", "sea", "river"];
 
-test("the map, the oath and the sea are optional backdrops", () => {
+test("the map, the oath, the sea and the river are optional backdrops", () => {
   const { backdrop } = LAYOUT.options;
   assert.equal(backdrop.default, "scene");
   assert.deepEqual(backdrop.choices.map(choice => choice.value), BACKDROPS);
   assert.equal(backdrop.choices[2].label, "Map · 天下地图");
   assert.equal(backdrop.choices[3].label, "Peach garden oath · 桃园结义");
   assert.equal(backdrop.choices[4].label, "Viewing the sea · 观沧海");
+  assert.equal(backdrop.choices[5].label, "Beigu Tower · 北固望江");
   assert.deepEqual(backdropFor({}, false), LAYOUT.background);
   assert.deepEqual(backdropFor({lord:"unknown", backdrop:"map"}, true),
     {image:"backgrounds/three-kingdoms/map-liubei-dark.png", fit:"cover"});
 });
 
+test("every choice has two to six values, or Herdr refuses the whole layout", () => {
+  for (const [name, { kind, choices }] of Object.entries(LAYOUT.options)) {
+    if (kind === "choice") assert.ok(choices.length >= 2 && choices.length <= 6, `${name}: ${choices.length}`);
+  }
+});
+
+test("the lord's own backdrop is a switch that follows the lord", () => {
+  assert.equal(LAYOUT.options.own_backdrop.kind, "switch");
+  assert.equal(LAYOUT.options.own_backdrop.default, false);
+  assert.deepEqual(backdropFor({ lord: "sunquan", backdrop: "map", own_backdrop: false }, true), backdropFor({ lord: "sunquan", backdrop: "map" }, true));
+  for (const [lord, picture] of [["liubei", "oath"], ["caocao", "sea"], ["sunquan", "river"], ["unknown", "oath"], [undefined, "oath"]]) {
+    for (const dark of [true, false]) {
+      assert.deepEqual(backdropFor({ lord, backdrop: "map", own_backdrop: true }, dark), backdropFor({ lord, backdrop: picture }, dark), `${lord}`);
+    }
+  }
+});
+
 for (const [appearance, t] of Object.entries(THEMES)) {
   for (const lord of LORDS) for (const backdrop of BACKDROPS) {
     test(`${lord} / ${appearance} / ${backdrop} resolves to the right file`, () => {
-      const prefix = { glow: "", oath: "oath-", sea: "sea-" }[backdrop] ?? `${backdrop}-${lord}-`;
+      const prefix = { glow: "", oath: "oath-", sea: "sea-", river: "river-" }[backdrop] ?? `${backdrop}-${lord}-`;
       assert.deepEqual(backdropFor({lord, backdrop}, appearance === "dark"), {
         image: `backgrounds/three-kingdoms/${prefix}${appearance}.png`,
         fit: "cover",
@@ -95,7 +113,7 @@ for (const [appearance, t] of Object.entries(THEMES)) {
     }
   });
 
-  for (const kind of ["", "oath-", "sea-", ...LORDS.flatMap(lord => [`scene-${lord}-`, `map-${lord}-`])]) test(`${appearance}: terminal text reads over ${kind || "glow-"}backdrop`, () => {
+  for (const kind of ["", "oath-", "sea-", "river-", ...LORDS.flatMap(lord => [`scene-${lord}-`, `map-${lord}-`])]) test(`${appearance}: terminal text reads over ${kind || "glow-"}backdrop`, () => {
     const opacity = LAYOUT.terminal_opacity;
     const bg = rgb(t.background);
     const fg = rgb(t.foreground);

@@ -53,6 +53,12 @@ hc label t7 sanguo.role=guanyu
 
 ![曹操观沧海](backgrounds/three-kingdoms/sea-light.png)
 
+选择**北固望江**，是一幅青绿山水：孙权立于北固楼前，望着江上的东吴楼船。题字取自南宋辛弃疾怀孙权的词。
+
+![孙权北固望江](backgrounds/three-kingdoms/river-light.png)
+
+打开**主公专属背景**开关，画面会随主公切换：刘备是桃园结义，曹操是观沧海，孙权是北固望江。
+
 空间徽章依次为桃园、虎牢关、卧龙岗、赤壁、长坂坡、铜雀台、五丈原。
 
 ## 安装

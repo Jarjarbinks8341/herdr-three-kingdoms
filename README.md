@@ -53,6 +53,12 @@ Choose **Viewing the sea** for an ink landscape after Cao Cao's poem: he stands 
 
 ![Cao Cao viewing the sea](backgrounds/three-kingdoms/sea-light.png)
 
+Choose **Beigu Tower** for Sun Quan above the Yangtze, watching his tower ships. The inscription is from Xin Qiji's later poem about him.
+
+![Sun Quan at Beigu Tower](backgrounds/three-kingdoms/river-light.png)
+
+Turn on **Lord's own backdrop** and the picture follows the lord: the oath for Liu Bei, the sea for Cao Cao, Beigu Tower for Sun Quan.
+
 Spaces get seven emblems in order — Peach Garden, Hulao Pass, Sleeping Dragon Ridge, Red Cliffs, Changban Bridge, Bronze Sparrow Terrace and Wuzhang Plains.
 
 ## Install

@@ -255,8 +255,18 @@
         {
           "value": "sea",
           "label": "Viewing the sea · 观沧海"
+        },
+        {
+          "value": "river",
+          "label": "Beigu Tower · 北固望江"
         }
       ]
+    },
+    "own_backdrop": {
+      "kind": "switch",
+      "label": "Lord's own backdrop · 主公专属背景",
+      "description": "Follow the lord instead of the choice above: the oath, the sea or Beigu Tower. 背景随主公切换，不用上面选的。",
+      "default": false
     },
     "usage": {
       "kind": "switch",

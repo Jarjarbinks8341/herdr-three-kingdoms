@@ -37,8 +37,10 @@ class Noise:
 
 class Scroll:
     """Colors stay exact while painting. `finish` dithers them down to pixel-art steps."""
+    looks, milky_way = LOOKS, True
+
     def __init__(self, dark):
-        self.dark, self.p, self.n = dark, LOOKS[dark], Noise(207)
+        self.dark, self.p, self.n = dark, self.looks[dark], Noise(207)
         self.img = Image.new("RGB", (W, H))
         self.px, self.draw = self.img.load(), ImageDraw.Draw(self.img)
         self.rnd = random.Random(207)
@@ -53,7 +55,7 @@ class Scroll:
         for y in range(H):
             for x in range(W):
                 self.px[x, y] = mix(top, low, min(y / HORIZON, 1) * .8 + .2 * self.n.fbm(x / 90, y / 40))
-        if self.dark:  # the river of stars pours into the sea
+        if self.dark and self.milky_way:  # the river of stars pours into the sea
             for _ in range(2300):
                 t = self.rnd.random()
                 x = 40 + 250 * t + self.rnd.gauss(0, 24)
@@ -207,7 +209,7 @@ class Scroll:
         d.polygon(q([(-8, -42), (5, -42), (6, -47), (0, -50), (-3, -46), (-8, -45)]), "#2f2830" if not self.dark else "#17141f")
         d.line(q([(-8, -42), (5, -42)]), p["gold"], 1)
 
-    def inscription(self, x, y, columns):
+    def inscription(self, x, y, columns, name="操"):
         path = next((f for f in FONTS if os.path.exists(f)), None)
         if not path:
             raise SystemExit("A Chinese font is needed for the inscription; add its path to FONTS.")
@@ -217,7 +219,7 @@ class Scroll:
                 self.draw.text((x - i * 21, y + j * 18), ch, self.p["text"], font=font)
         bx, by = x - (len(columns) - 1) * 21 + 1, y + len(columns[-1]) * 18 + 5
         self.draw.rectangle((bx, by, bx + 14, by + 14), self.p["seal"])
-        self.draw.text((bx + 2, by + 1), "操", self.p["sky"][1] if not self.dark else "#d0b79a", font=ImageFont.truetype(path, 11))
+        self.draw.text((bx + 2, by + 1), name, self.p["sky"][1] if not self.dark else "#d0b79a", font=ImageFont.truetype(path, 11))
 
     def birds(self):
         for x, y, s in [(286, 98, 6), (304, 90, 5), (318, 103, 5), (268, 110, 4), (337, 94, 4)]:
