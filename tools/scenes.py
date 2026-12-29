@@ -80,7 +80,7 @@ class Canvas:
 
 PARTIES = {
     "liubei": ("#49806a", "zhangfei guanyu liubei zhugeliang"),
-    "caocao": ("#455f8c", "simayi guojia caocao zhangliao"),
+    "caocao": ("#455f8c", "dianwei guojia caocao xiahoudun"),
     "sunquan": ("#aa4536", "ganning zhouyu sunquan huanggai"),
 }
 
