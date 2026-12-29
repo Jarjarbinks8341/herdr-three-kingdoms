@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import { pickHero, drawEdition, castPlayers, CAMPS, HEROES, OUTSIDERS } from "../mods/sanguo-agents/casting.js";
 
 const OFFICERS = CAMPS.liubei;
-const byDay = (lord) => [...CAMPS[lord], "menghuo", "zhurong"];
+const byDay = (lord) => [...CAMPS[lord], "menghuo", "zhurong", "diaochan"];
 const NEVER = () => 0.999; // no edition, last of the pool
 const player = (address, extra = {}) => ({ address, parent: null, claude: false, role: null, ...extra });
 const cast = (players, stored = {}, options = {}) => castPlayers(players, stored, {}, { random: NEVER, ...options });

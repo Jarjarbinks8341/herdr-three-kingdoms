@@ -14,9 +14,9 @@ You are the Emperor. Pick **Liu Bei**, **Cao Cao** or **Sun Quan** under **Setti
 | Cao Cao · caocao | Guo Jia, Sima Yi, Xu Chu, Dian Wei, Xiahou Dun, and the Five Elite Generals: Zhang Liao, Yu Jin, Zhang He, Yue Jin, Xu Huang |
 | Sun Quan · sunquan | Zhou Yu, Lu Xun, Lü Meng, Taishi Ci, and six tiger officers: Huang Gai, Gan Ning, Cheng Pu, Zhou Tai, Ling Tong, Ding Feng |
 
-The default lord is Liu Bei. A top-level agent with helpers gets first claim on command, followed by a newly seen top-level Claude Code agent. Officers draw from the least-used names. **Meng Huo** and **Lady Zhurong** serve no lord and may turn up under any of them. **Lü Bu** joins the draw in dark mode. Returning to daylight keeps him. Assignments survive restarts. Changing lords immediately recasts the automatic roles.
+The default lord is Liu Bei. A top-level agent with helpers gets first claim on command, followed by a newly seen top-level Claude Code agent. Officers draw from the least-used names. **Meng Huo**, **Lady Zhurong** and **Diaochan** serve no lord and may turn up under any of them. **Lü Bu** joins the draw in dark mode. Returning to daylight keeps him. Assignments survive restarts. Changing lords immediately recasts the automatic roles.
 
-To keep a particular character across camp changes, label the terminal. Any camp is fair game. Use the English name in lowercase without spaces or accents, including `lumeng`, `menghuo`, `zhurong` and `lubu`.
+To keep a particular character across camp changes, label the terminal. Any camp is fair game. Use the English name in lowercase without spaces or accents, including `lumeng`, `menghuo`, `zhurong`, `diaochan` and `lubu`.
 
 ```sh
 hc run --bg --label sanguo.role=zhugeliang agy
@@ -61,7 +61,7 @@ Choose **Beigu Tower** for Sun Quan above the Yangtze, watching his tower ships.
 
 Turn on **Lord's own backdrop** and the picture follows the lord: the oath for Liu Bei, the sea for Cao Cao, Beigu Tower for Sun Quan.
 
-**Music** (macOS) is off until you choose Soft or Normal. Each lord has an original pentatonic tune of one to one and a half minutes, looped. Liu Bei's runs from the peach garden oath through Zhuge Liang's cottage to the autumn wind at Wuzhang Plains. Cao Cao's follows two of his poems: he views the sea, marches, loses at Red Cliffs and rises again, the old steed that still dreams of a thousand miles. Sun Quan's spans three generations: Sun Ce's charge, cut short; Zhou Yu in his prime at Red Cliffs; and the old emperor going in circles. Click ♪ in the status bar to pause it.
+**Music** (macOS) is off until you choose Soft or Normal. Each lord has original pentatonic music of about a minute and a half, looped. Liu Bei has two tunes that take turns. The first runs from the peach garden oath through Zhuge Liang's cottage to the autumn wind at Wuzhang Plains. The second, *The Longzhong Plan*, is for guzheng: Zhuge Liang dozes in his cottage on a long spring day, lays out his plan for the realm, and waits for a knock at the gate. Cao Cao's follows two of his poems: he views the sea, marches, loses at Red Cliffs and rises again, the old steed that still dreams of a thousand miles. Sun Quan's spans three generations: Sun Ce's charge, cut short; Zhou Yu in his prime at Red Cliffs; and the old emperor going in circles. Click ♪ in the status bar to pause it.
 
 To play your own files instead, put them in `~/.config/herdr-app/music/three-kingdoms/`: `liubei`, `caocao` or `sunquan` for one lord, `all` for every lord, as mp3, m4a, aac, wav, aiff or flac. Updates never touch that folder.
 

@@ -13,10 +13,10 @@ GROUPS = {
     "五子": "zhangliao yujin zhanghe yuejin xuhuang",
     "吴": "sunquan zhouyu luxun lumeng taishici",
     "虎臣": "huanggai ganning chengpu zhoutai lingtong dingfeng",
-    "群雄": "menghuo zhurong lubu",
+    "群雄": "menghuo zhurong diaochan lubu",
 }
 NAMES = dict(zip(" ".join(GROUPS.values()).split(),
-    "刘备 关羽 张飞 诸葛亮 赵云 马超 魏延 黄忠 曹操 郭嘉 司马懿 许褚 典韦 夏侯惇 张辽 于禁 张郃 乐进 徐晃 孙权 周瑜 陆逊 吕蒙 太史慈 黄盖 甘宁 程普 周泰 凌统 丁奉 孟获 祝融夫人 吕布".split()))
+    "刘备 关羽 张飞 诸葛亮 赵云 马超 魏延 黄忠 曹操 郭嘉 司马懿 许褚 典韦 夏侯惇 张辽 于禁 张郃 乐进 徐晃 孙权 周瑜 陆逊 吕蒙 太史慈 黄盖 甘宁 程普 周泰 凌统 丁奉 孟获 祝融夫人 貂蝉 吕布".split()))
 
 # Ink, hair, hair light, deep skin to highlight, lip, robe shadow to light, trim, gold.
 KEYS = "ihHdsmlrabcetg"
@@ -48,6 +48,7 @@ PALETTES = {
     "xuchu": "0c0f10 24201f 5a4a3e 6e3a28 a6623f d3935f efbf8c 8c3c36 1a2422 32433f 526a62 93aba0 8a6a34 c9b27a",
     "dianwei": "0e0c0e 2a2020 5e4a44 6a3222 a45c3c d28d60 efbe90 8c3a34 1c1d24 353945 5c6472 a3adb9 8a5a26 e0aa48",
     "xiahoudun": "0c0e14 23222a 53505c 74392a ab6243 d8946a f2c096 94403a 16171d 2b2d37 4c505e 8e94a4 b47a26 f2c458",
+    "diaochan": "120d14 211d2b 4d4a63 b0705c dba58c f5d3bd fff0e2 b8283c 6e1220 a81c2e d8474c f09a8a c98a2c f6cf62",
     "lubu": "0f0e10 24222a 5b5866 7a4028 b76f4a e5a678 fccfa2 a8453c 31291a 75653a b59c58 efe0a8 b8862c ffe07a",
     "menghuo": "120e0d 33221b 6a4a38 5e2c1c 8f4c2e b86d42 dd9a66 8c2f28 4a2a12 a8641f dd9738 f2c777 8a5a22 e9b94c",
     "zhurong": "100e12 3a3344 756d86 7a3f28 b0694a dc9a6e f5c79c b5352e 6b3d1a a86a2c d99c4a f0c983 9c6a24 f4c852",
@@ -1563,6 +1564,96 @@ def xiahoudun(q):
     p("#a3231f",23,9,25,9,25,12,24,13,23,12)
 
 
+def diaochan(q):
+    p,l = q.p,q.l
+    # Diaochan, as in the classic television drama's costume: black hair looped to the jaw under
+    # high coils, silver blossoms, long red bead earrings, an apricot scarf and a crimson cloak
+    # worked in gold. She looks past you, already two moves into the chain of schemes.
+    # High coils
+    p("i",11,12,9,6,12,0,18,-3,31,-3,37,0,39,6,36,12)
+    p("h",12,11,10,6,13,1,19,-2,30,-2,36,1,38,6,35,11)
+    l("i",24,-2,23,6)
+    for v in [(13,7,16,1),(17,6,21,0),(28,0,31,6),(33,2,35,7)]:
+        l("H",*v)
+    # Hair looping down past the jaw
+    p("i",13,9,20,5,29,5,36,8,41,15,42,25,40,34,36,38,32,35,33,28,14,28,16,35,12,38,8,34,6,25,7,15)
+    p("h",13,10,20,6,29,6,35,9,40,16,41,25,39,33,36,36,33,34,34,27,13,27,15,34,12,36,9,33,7,25,8,16)
+    for v in [(10,15,8,25,11,33),(12,12,10,18),(38,15,39,25,37,33),(35,11,37,17)]:
+        l("H",*v)
+    # Cloak
+    p("i",0,48,1,43,7,38,14,34,34,34,41,38,47,43,48,48)
+    p("a",1,48,2,44,8,39,15,35,33,35,40,39,46,44,47,48)
+    p("b",3,48,5,43,10,40,14,40,16,48)
+    p("b",45,48,43,43,38,40,34,40,32,48)
+    l("c",5,44,10,40)
+    l("c",43,44,38,40)
+    l("a",9,48,11,43)
+    l("a",39,48,37,43)
+    # Neck, white collar and the apricot scarf crossing over it
+    p("d",19,29,29,29,29,37,24,41,19,37)
+    p("s",20,31,28,31,28,36,24,39,20,36)
+    p("i",13,37,17,32,24,42,31,32,35,37,31,48,17,48)
+    p("#f6f1ea",17,34,19,33,25,41,30,33,32,35,26,45,22,45)
+    p("#b96f45",14,38,16,35,26,45,25,48,18,48)
+    p("#e2a073",14,37,16,35,24,43,23,47,19,45)
+    p("#b96f45",34,38,32,35,25,43,24,48,30,48)
+    p("#e2a073",34,37,32,35,27,41,27,46,30,44)
+    l("#f6c9a2",16,37,21,42)
+    l("#f6c9a2",32,37,29,41)
+    # Gold vine on both edges of the cloak, tied at the breast
+    p("i",10,40,14,38,20,48,13,48)
+    p("i",38,40,34,38,28,48,35,48)
+    p("b",11,41,14,39,19,48,14,48)
+    p("b",37,41,34,39,29,48,34,48)
+    l("t",12,41,15,44,14,46,17,48)
+    l("t",36,41,33,44,34,46,31,48)
+    for x,y in [(13,42),(15,46),(35,42),(33,46)]:
+        l("g",x,y,x,y)
+    # Oval face
+    p("i",13,15,15,10,20,8,29,8,33,10,35,15,35,24,32,30,27,34,22,34,17,30,13,24)
+    p("s",14,15,16,11,20,9,29,9,32,11,34,15,34,24,31,29,27,33,22,33,18,29,14,24)
+    p("m",15,15,17,11,21,10,28,10,31,12,33,16,33,23,30,28,26,32,22,32,19,28,15,23)
+    p("l",16,15,19,11,27,11,30,15,30,20,27,24,28,28,25,31,22,30,18,25,16,22)
+    # Hair parted off centre, framing the brow
+    p("h",13,22,13,12,17,7,24,6,31,7,35,12,35,22,33,17,31,14,25,10,19,14,15,17)
+    l("H",15,14,19,9)
+    l("H",28,8,32,12)
+    l("i",25,6,25,10)
+    # Fine arched brows
+    l("#4a2f2c",15,18,18,16,20,17)
+    l("#4a2f2c",26,17,29,16,32,18)
+    # Almond eyes with a lifted corner
+    for x,end,gaze in [(15,20,18),(26,31,29)]:
+        q.draw.rectangle((x+1,22,end-1,23),fill="#fbf5ee")
+        l("i",x,21,end,21)
+        q.draw.rectangle((gaze,22,gaze+1,23),fill="#2a1512")
+        l("#ffffff",gaze,22,gaze,22)
+        l("s",x+1,24,end-1,24)
+    l("i",14,20,14,20)
+    l("i",32,20,32,20)
+    # Nose, a touch of rouge, small red lips closed in the hint of a smile
+    l("s",24,22,24,25)
+    l("s",22,26,25,26)
+    l("#f3b7a6",16,25,18,25)
+    l("#f3b7a6",29,25,31,25)
+    l("r",22,29,26,29)
+    l("#e2566a",23,30,25,30)
+    l("s",23,31,25,31)
+    # Silver blossoms in the hair
+    for x,y in [(12,9),(15,4),(35,8)]:
+        p("#aebccb",x-1,y,x,y-1,x+1,y,x,y+1)
+        l("#ffffff",x-1,y,x+1,y)
+        l("g",x,y,x,y)
+    # Bead earrings
+    for x in (11,36):
+        l("g",x,26,x,28)
+        q.draw.rectangle((x-1,29,x+1,31),fill="#c3242c")
+        l("#ff8f86",x-1,29,x-1,29)
+        q.draw.rectangle((x-1,33,x+1,35),fill="#c3242c")
+        l("#ff8f86",x-1,33,x-1,33)
+        l("g",x,32,x,32)
+
+
 def lubu(q):
     p,l = q.p,q.l
     # The Flying General, as in the television dramas: a tall fluted gold crown with a pin
@@ -2121,7 +2212,7 @@ def expression(q,n,state):
     eyes={"liubei":[(13,21,19),(25,21,31)],"caocao":[(14,21,20),(26,21,32)],"sunquan":[(16,21,22),(28,21,34)],
           "guanyu":[(14,20,19),(25,20,31)],
           "zhugeliang":[(14,20,19),(25,20,31)],"zhaoyun":[(17,20,22),(28,20,33)],"weiyan":[(17,21,22),(28,21,33)],"machao":[(14,22,20),(25,22,31)],"huangzhong":[(14,21,20),(25,21,31)],
-          "menghuo":[(13,21,18),(29,21,34)],"lubu":[(14,21,20),(25,21,31)],
+          "menghuo":[(13,21,18),(29,21,34)],"diaochan":[(15,21,20),(26,21,31)],"lubu":[(14,21,20),(25,21,31)],
           **dict.fromkeys((*FACING_LEFT,"zhurong","guojia","simayi"),[(14,21,20),(25,21,31)]),
           **dict.fromkeys(FACING_RIGHT,[(27,21,33),(16,21,22)]),
           "xuchu":[(13,21,20),(28,21,35)],"xiahoudun":[(16,21,22)]}[n]  # one eye under the patch
@@ -2160,6 +2251,9 @@ def expression(q,n,state):
             l("i",19,30,25,30,27,29)
             l("#fff0d6",20,31,25,31)
             l("r",20,32,24,32)
+        elif n=="diaochan":
+            l("#fff6ee",23,30,25,30)
+            l("r",21,28,22,29,23,31,25,31,26,29,27,28)
         elif n=="zhurong":
             p("#fff6e8",18,30,26,30,24,32,20,32)
             l("r",17,29,20,33,24,33,27,29)
@@ -2202,7 +2296,7 @@ FACING_RIGHT=("zhangliao","yuejin","chengpu","lingtong","luxun","taishici","xiah
 
 DRAWN={f.__name__:f for f in (liubei,guanyu,zhugeliang,zhaoyun,machao,weiyan,huangzhong,
                              caocao,zhangliao,yujin,zhanghe,yuejin,xuhuang,sunquan,
-                             huanggai,ganning,chengpu,zhoutai,lingtong,dingfeng,menghuo,zhurong,lubu,
+                             huanggai,ganning,chengpu,zhoutai,lingtong,dingfeng,menghuo,zhurong,diaochan,lubu,
                              guojia,simayi,
                              zhouyu,luxun,lumeng,taishici,xuchu,dianwei,xiahoudun)}
 

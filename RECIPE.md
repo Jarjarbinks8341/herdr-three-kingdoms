@@ -6,7 +6,7 @@ The layout is a clone of Herdr main 0.1.16. Its 268px sidebar stacks workspace-c
 
 1. The agents mod combines agents() with live helper terminals. Only children with an agent program or a reported status qualify. The local manager selection prefers a root with helpers, then a newly seen root Claude. A surviving manager keeps command.
 2. casting.js records three maps by terminal address. `sanguo.cast` stores IDs, `sanguo.rare` stores edition sprite names and `sanguo.origins` records manager, label or the assigning camp. The last map distinguishes an explicitly labeled lord from the automatic manager and lets a late terminal recognize a camp change. Never prune when terminals() is empty during startup.
-3. A valid `sanguo.role` overrides the draw. On a lord change, remove outgoing officers before counting uses. Each draw chooses randomly among the least-used eligible IDs. Meng Huo and Lady Zhurong enter every draw, Lü Bu dark draws only. The rare roll is independent at 10%.
+3. A valid `sanguo.role` overrides the draw. On a lord change, remove outgoing officers before counting uses. Each draw chooses randomly among the least-used eligible IDs. Meng Huo, Lady Zhurong and Diaochan enter every draw, Lü Bu dark draws only. The rare roll is independent at 10%.
 4. words.js contains the Chinese and English names, titles, toast lines, stages and counts. The lines are original dramatizations. The [novel’s chapter index](https://zh.wikisource.org/wiki/三國演義) is useful for checking episodes. Language follows the layout override, then `sanguo.system_language` from AppleLanguages or POSIX locale, then Chinese.
 5. Herdr isolates mod imports. After editing words.js refresh the three copies.
 
@@ -18,7 +18,7 @@ cp mods/sanguo-agents/words.js mods/sanguo-spaces/words.js
 
 Working frames swap every 800 ms and sleeping frames every 1800 ms. The two images overlap and their opacity clamps for a crisp swap. Helpers show completed work as idle. The toast mod uses the done or blocked image and substitutes the localized display name in the line. Inactive windows use terminal-notifier or osascript on macOS and notify-send on Linux. Windows has no native banner integration.
 
-The status mod counts agents and their helpers (counts.js) and updates the Dock badge. When enabled and visible it checks Claude, Codex and Gemini usage every five minutes. Failed providers are hidden. It also plays the music: music.js loops afplay and ends it with pkill, because Herdr's playSound can't be stopped. `uv run --no-project --with numpy --with scipy python tools/music.py` composes and renders the tracks (needs ffmpeg). The agents mod uses hc read for Claude model and context details.
+The status mod counts agents and their helpers (counts.js) and updates the Dock badge. When enabled and visible it checks Claude, Codex and Gemini usage every five minutes. Failed providers are hidden. It also plays the music: music.js loops afplay and ends it with pkill, because Herdr's playSound can't be stopped. `uv run --no-project --with numpy --with scipy python tools/music.py` composes and renders the tracks (needs ffmpeg), `tools/longzhong.py` run the same way renders The Longzhong Plan. `TRACKS` in music.js lists each lord's tunes. The agents mod uses hc read for Claude model and context details.
 
 ## Regenerate the art
 
@@ -38,8 +38,8 @@ for mod in mods/sanguo-*; do herdr-app check "$mod"; done
 
 The optional sheet uses a Chinese system font. Inspect the paired normal and rare portraits at 36px on both sidebar colors. The two 144px rows below each pair show the pixel work. Without a sheet argument the generator needs no fonts.
 
-- `tools/portraits.py` draws 33 busts on 48×48 grids. Each has a neutral pose, two working frames, two resting frames, blocked and done. The second animation frame shifts the portrait one pixel inside a stationary frame. Gold editions keep skin tones and add a gilt edge around the state color.
-- The exporter joins horizontal runs and vertically matching spans, then combines same-color rectangles into one SVG path. The 462 SVGs declare 36×36 for Herdr. The same generator writes 132 native notification PNGs at 192×192, the two galleries and the layout preview.
+- `tools/portraits.py` draws 34 busts on 48×48 grids. Each has a neutral pose, two working frames, two resting frames, blocked and done. The second animation frame shifts the portrait one pixel inside a stationary frame. Gold editions keep skin tones and add a gilt edge around the state color.
+- The exporter joins horizontal runs and vertically matching spans, then combines same-color rectangles into one SVG path. The 476 SVGs declare 36×36 for Herdr. The same generator writes 136 native notification PNGs at 192×192, the two galleries and the layout preview.
 - Cards and helpers display 36px portraits. The collapsed rail stays at 28px. At the default 268px width the card controls share the detail row, English status sits below the name and helper tasks have their own line.
 - `tools/sprites.py` holds the fixed 24px riverbank figures and writes only the seven 16×16 emblems displayed at 20px. Their IDs persist in `sanguo.emblems`. Run only the generator for the backdrop you intend to rebuild.
 

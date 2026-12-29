@@ -6,7 +6,7 @@ export const CAMPS = {
     "huanggai", "ganning", "chengpu", "zhoutai", "lingtong", "dingfeng"],
 };
 // They serve no lord and may turn up under any of them. Lü Bu only comes at night.
-export const OUTSIDERS = ["menghuo", "zhurong", "lubu"];
+export const OUTSIDERS = ["menghuo", "zhurong", "diaochan", "lubu"];
 export const HEROES = [...Object.keys(CAMPS), ...Object.values(CAMPS).flat(), ...OUTSIDERS];
 export const ROLE_LABEL = "sanguo.role";
 export const RARE_CHANCE = 0.1;

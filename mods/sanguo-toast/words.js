@@ -40,6 +40,7 @@ const zh = {
     "dingfeng": "丁奉",
     "menghuo": "孟获",
     "zhurong": "祝融夫人",
+    "diaochan": "貂蝉",
     "lubu": "吕布"
   },
   editions: { rare: {
@@ -75,6 +76,7 @@ const zh = {
     "dingfeng": "雪中短兵",
     "menghuo": "南蛮王",
     "zhurong": "火神后裔",
+    "diaochan": "闭月",
     "lubu": "飞将军"
   } },
   master: "主公",
@@ -242,6 +244,10 @@ const zh = {
       "done": "{name}：飞刀出手，连擒二将！",
       "blocked": "{name}：夫君又被擒了，换我出战？"
     },
+    "diaochan": {
+      "done": "{name}：一曲舞罢，连环计成！",
+      "blocked": "{name}：凤仪亭外有人来了，还等不等？"
+    },
     "lubu": {
       "done": "{name}：辕门一箭，正中戟枝！",
       "blocked": "{name}：赤兔已备，今日替谁出战？"
@@ -283,6 +289,7 @@ const en = {
     "dingfeng": "Ding Feng",
     "menghuo": "Meng Huo",
     "zhurong": "Lady Zhurong",
+    "diaochan": "Diaochan",
     "lubu": "Lü Bu"
   },
   editions: { rare: {
@@ -318,6 +325,7 @@ const en = {
     "dingfeng": "Blades in the Snow",
     "menghuo": "King of the South",
     "zhurong": "Heir of the Fire God",
+    "diaochan": "Moon in Hiding",
     "lubu": "Flying General"
   } },
   master: "Lord",
@@ -480,6 +488,10 @@ const en = {
     "zhurong": {
       "done": "{name}: My knives flew. Two generals taken!",
       "blocked": "{name}: They caught my husband again. Shall I ride out?"
+    },
+    "diaochan": {
+      "done": "{name}: The dance is over, and the chain has closed!",
+      "blocked": "{name}: Someone is coming to Fengyi Pavilion. Do I wait?"
     },
     "lubu": {
       "done": "{name}: My arrow struck the halberd at the gate!",
