@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { pickHero, drawEdition, castPlayers, CAMPS, HEROES, OUTSIDERS } from "../mods/sanguo-agents/casting.js";
+import { pickHero, drawEdition, castPlayers, CAMPS, HEROES, OUTSIDERS, BENCH } from "../mods/sanguo-agents/casting.js";
 
 const OFFICERS = CAMPS.liubei;
 const byDay = (lord) => [...CAMPS[lord], "menghuo", "zhurong"];
@@ -69,6 +69,15 @@ test("the outsiders may join any lord, by day too, and stay after a restart", ()
     assert.equal(cast(players, first.cast, { lord }).changed, false);
   }
   assert.ok(OUTSIDERS.every((hero) => !Object.values(CAMPS).flat().includes(hero)));
+});
+
+test("the benched are never drawn but answer to a label", () => {
+  for (const lord of Object.keys(CAMPS)) {
+    const players = Array.from({ length: 60 }, (_, i) => player(`t${i}`));
+    const drawn = Object.values(cast(players, {}, { lord, dark: true }).cast);
+    assert.ok(BENCH.every((hero) => !drawn.includes(hero)), lord);
+  }
+  for (const hero of BENCH) assert.equal(cast([player("t1", { role: hero })]).cast.t1, hero);
 });
 
 test("every character and edition has its art in every state", () => {
