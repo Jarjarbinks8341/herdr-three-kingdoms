@@ -49,6 +49,10 @@ Choose **Peach garden oath** for Liu Bei, Guan Yu and Zhang Fei at the incense t
 
 ![Peach garden oath at night](backgrounds/three-kingdoms/oath-dark.png)
 
+Choose **Viewing the sea** for an ink landscape after Cao Cao's poem: he stands on the cliff at Jieshi, facing a red sun by day and the moon and the Milky Way by night.
+
+![Cao Cao viewing the sea](backgrounds/three-kingdoms/sea-light.png)
+
 Spaces get seven emblems in order — Peach Garden, Hulao Pass, Sleeping Dragon Ridge, Red Cliffs, Changban Bridge, Bronze Sparrow Terrace and Wuzhang Plains.
 
 ## Install

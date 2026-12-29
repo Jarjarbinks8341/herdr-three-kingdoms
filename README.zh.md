@@ -49,6 +49,10 @@ hc label t7 sanguo.role=guanyu
 
 ![夜晚的桃园结义](backgrounds/three-kingdoms/oath-dark.png)
 
+选择**观沧海**，是一幅取自曹操诗意的水墨山水：曹操立于碣石之上，白天红日出海，夜晚明月与星汉相映。
+
+![曹操观沧海](backgrounds/three-kingdoms/sea-light.png)
+
 空间徽章依次为桃园、虎牢关、卧龙岗、赤壁、长坂坡、铜雀台、五丈原。
 
 ## 安装
