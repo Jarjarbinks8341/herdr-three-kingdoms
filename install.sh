@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Installs the Journey to the West layout into a Herdr desktop home and switches to it.
-# Anything it would replace is first moved to backups/journey-west-<time>/.
+# Installs the Three Kingdoms layout into a Herdr desktop home and switches to it.
+# Anything it would replace is first moved to backups/three-kingdoms-<time>/.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 HERDR_HOME="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
-LAYOUT="journey-west"
+LAYOUT="three-kingdoms"
 # Outside mods/ and layouts/: a backed-up mod folder left in mods/ would load as a mod of its own.
 BACKUP="$HERDR_HOME/backups/$LAYOUT-$(date +%Y%m%d-%H%M%S)"
-MODS=(pilgrims pilgrims-toast pilgrims-status west-realms)
+MODS=(sanguo-agents sanguo-toast sanguo-status sanguo-spaces)
 
 fail() { echo "install.sh: $*" >&2; exit 1; }
 command -v python3 >/dev/null || fail "python3 is needed."
@@ -25,7 +25,7 @@ put() {
 }
 
 echo "Installing into $HERDR_HOME"
-for theme in west-day west-night; do put "themes/$theme.json" "themes/$theme.json"; done
+for theme in sanguo-day sanguo-night; do put "themes/$theme.json" "themes/$theme.json"; done
 put "backgrounds/$LAYOUT" "backgrounds/$LAYOUT"
 put "layouts/$LAYOUT.png" "layouts/$LAYOUT.png"
 
@@ -70,7 +70,7 @@ if command -v herdr-app >/dev/null; then
     (cd "$HERDR_HOME" && herdr-app check "mods/$mod") || fail "mods/$mod did not load; see the message above."
   done
   herdr-app do layout.switch "{\"name\":\"$LAYOUT\"}" >/dev/null \
-    || echo "Herdr isn't running: pick journey-west with ctrl-shift-l when it opens."
+    || echo "Herdr isn't running: pick three-kingdoms with ctrl-shift-l when it opens."
 fi
 python3 - "$REPO/layouts/$LAYOUT.json" "$HERDR_HOME/layouts/$LAYOUT.json" <<'PY' || fail "the open window wrote its old layout back. Run ./install.sh again."
 import json, sys

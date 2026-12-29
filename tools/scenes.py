@@ -1,18 +1,12 @@
-"""The scenes behind the terminals: the pilgrims on the road, past the Flaming Mountains by night
-and through the Dunhuang dunes by day. Pixel art on a 300x175 grid, scaled 8x (needs Pillow).
-
-Text sits on top of this, so everything stays quiet, and the walkers keep to the lower right:
-away from most text, and inside the middle 70% that a very wide window still shows. So does everything worth seeing in the sky."""
+"""Peach garden and Red Cliffs, drawn on a 300 by 175 grid."""
+from PIL import ImageDraw
 import math, os, random
 from PIL import Image
 import sprites
 
 W, H, SCALE = 300, 175, 8
-OUT = os.path.join(sprites.ROOT, "backgrounds", "journey-west")
+OUT = os.path.join(sprites.ROOT, "backgrounds", "three-kingdoms")
 BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
-WALKERS = [("wujing", 150), ("bajie", 178), ("rider", 208), ("wukong", 242)]
-
-
 def rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 
@@ -83,135 +77,89 @@ class Canvas:
                 if c != ".":
                     self.dot(x + dx, y + dy, mix(rgb(pal[c]), shade, amount))
 
-    def walkers(self, ground, shade, amount, shadow):
-        for name, x in WALKERS:
-            who = "bailongma" if name == "rider" else name
-            pal, poses = sprites.frames(who)
-            rows = poses[""]
-            feet = max(i for i, r in enumerate(rows) if r.strip("."))
-            y = round(ground[x + 12]) - feet
-            for dx in range(3, 22):
-                self.dot(x + dx, y + feet + 1, shadow)
-            self.sprite(rows, pal, x, y, shade, amount)
-            if name == "rider":
-                pal, poses = sprites.frames("tangseng")
-                # Without the staff, cut at the waist: he sits behind the horse's neck.
-                self.sprite([r[:17] for r in poses[""][:17]], pal, x - 3, y - 6, shade, amount)
+
+PARTIES = {
+    "liubei": ("#49806a", "zhangfei guanyu liubei zhugeliang"),
+    "caocao": ("#455f8c", "dianwei guojia caocao xiahoudun"),
+    "sunquan": ("#aa4536", "ganning zhouyu sunquan huanggai"),
+}
 
 
-def that_is_no_moon(c, cx, cy, r):
-    """An easter egg where the moon should be: a battle station, lit from the upper left."""
-    rnd = random.Random(1977)
-    tones = [rgb(h) for h in ("#2a2c38", "#454855", "#62656f", "#7f828a", "#9a9c9f")]
-    dish = (cx - 5, cy - 6, 4.6)
-    for y in range(-r, r + 1):
-        for x in range(-r, r + 1):
-            if x * x + y * y > r * r + r * 0.6:
-                continue
-            z = math.sqrt(max(0, 1 - (x * x + y * y) / (r * r + r)))
-            v = max(0, min(1, (-x * 0.55 - y * 0.5) / r + z * 0.62 + 0.12)) * (len(tones) - 1)
-            i = int(v)
-            i = min(len(tones) - 1, i + ((v - i) * 16 > BAYER[y % 4][x % 4] + 0.5))
-            if y % 5 == 3 or (x + (y // 5) * 4) % 9 == 0:  # hull plates
-                i = max(0, i - 1)
-            color = tones[i]
-            if y in (1, 2):  # the trench
-                color = rgb("#1b1c27") if y == 1 else tones[max(0, i - 2)]
-            elif i < 2 and rnd.random() < 0.09:  # lit windows on the dark side
-                color = rgb("#b0a070")
-            d = math.hypot(cx + x - dish[0], cy + y - dish[1])
-            if d <= dish[2]:  # the dish: shadow on the near rim, light on the far one
-                color = tones[1] if (x + 5) + (y + 6) < -1 else tones[2] if (x + 5) + (y + 6) < 3 else tones[4]
-                if d < 1:
-                    color = tones[0]
-            elif d <= dish[2] + 0.9:
-                color = tones[1]
-            c.dot(cx + x, cy + y, color)
+def garden(c, draw, rng, color):
+    c.sky(["#f9e3c3","#fff0d8","#ffedcf","#f9d1aa"],100)
+    c.disc(218,44,16,rgb("#f8bc83"))
+    for x,y in [(30,45),(111,36),(190,55),(256,29)]:
+        c.cloud(x,y,rgb("#fff4dc"))
+    c.land(peaks(106,[(35,39),(113,42),(134,33),(178,26),(252,45)],.8,4),
+           rgb("#bdc6af"),rgb("#e5d9b6"),16)
+    c.land(ridge(91,[(9,26,1),(6,13,1)]),rgb("#90afa0"),rgb("#c3cfac"),11)
+    c.land([103]*W,rgb("#b3cbb7"))
+    c.land(ridge(126,[(5,48,0),(3,15,2)]),rgb("#e9ca96"),rgb("#fbe2ae"),8)
+    for x,y in [(94,123),(111,127),(132,126),(266,119)]:
+        draw.line((x,y,x,y-42),"#85543c",2)
+        draw.polygon([(x,y-40),(x-21,y-35),(x-16,y-29),(x-22,y-24),(x,y-27)],color)
+        draw.line((x-14,y-31,x-4,y-33),"#f5cf80",2)
+    for x,y,direction in [(48,139,1),(290,132,-1),(12,154,1)]:
+        wood="#93624c"
+        draw.line([(x,y),(x-6*direction,y-30),(x+6*direction,y-55)],wood,6)
+        for k in range(10):
+            tx=x+rng.randrange(-34,44)
+            ty=y-rng.randrange(54,86)
+            draw.line([(x,y-45),(tx,y-54),(tx,ty)],wood,2)
+            for _ in range(21):
+                c.disc(tx+rng.randrange(-12,12),ty+rng.randrange(-8,8),rng.randrange(1,5),
+                       rgb(rng.choice(["#cf7572","#ee9990","#ffb6a1","#ffdcc3"])))
+    for _ in range(330):
+        x,y=rng.randrange(W),rng.randrange(125,H)
+        draw.line((x,y,x+2,y),rng.choice(["#e19b86","#fff1c6","#dbb67f"]))
 
 
-def night():
-    c, rnd = Canvas(), random.Random(7)
-    c.sky(["#0c0d17", "#10111f", "#17162b", "#251a35", "#3d1f38", "#5e2932", "#83382c"], 112)
+def fleet(c, draw, rng):
+    c.sky(["#101828","#20293b","#493040","#9b4434"],100)
     for _ in range(90):
-        x, y = rnd.randrange(W), rnd.randrange(70)
-        c.dot(x, y, rgb(rnd.choice(["#4a4a68", "#62628a", "#8a88a8"])))
-    that_is_no_moon(c, 227, 50, 15)
-    for x, y, s in ((190, 56, 1), (240, 58, 1), (60, 30, 1.3)):
-        c.cloud(x, y, rgb("#241d36"), s)
-    far = peaks(112, [(20, 26), (64, 40), (112, 30), (158, 48), (206, 34), (252, 52), (296, 36)], 1.15, 3)
-    for x in range(W):  # the peaks burn
-        tall = max(0, 2.6 + 2.4 * math.sin(x / 2.3) + 2.2 * math.sin(x / 5.1 + 1) + rnd.random() * 2)
-        for i in range(int(tall)):
-            c.dot(x, far[x] - 1 - i, rgb("#d8923a" if i < tall * 0.35 else "#c05626" if i < tall * 0.7 else "#8a2f2c"))
-    c.land(far, rgb("#2b1524"), rgb("#6a2a28"), 12)
-    for cx, top in ((64, 72), (158, 64), (252, 60)):  # lava runs down the tallest
-        x = cx
-        for y in range(top + 2, 112):
-            x += rnd.choice((-1, 0, 0, 1))
-            c.dot(x, y, rgb("#c05626"))
-            c.dot(x + 1, y, rgb("#8a2f2c"))
-    c.land(peaks(118, [(0, 16), (44, 10), (96, 20), (140, 9), (190, 15), (236, 8), (284, 18)], 0.7, 5), rgb("#1c1020"), rgb("#33182a"), 6)
-    road = ridge(128, [(2.5, 38, 0.4), (1.2, 15, 2)])
-    c.land(road, rgb("#17101e"))
-    for x in range(W):
-        for y in range(round(road[x]), round(road[x]) + 7):
-            if (y - road[x]) * 2.2 < BAYER[y % 4][x % 4]:
-                c.dot(x, y, rgb("#33202c"))
-    for _ in range(150):
-        c.dot(rnd.randrange(W), rnd.randrange(140, H), rgb(rnd.choice(["#231826", "#2a1c2a", "#0f0b16"])))
-    for _ in range(46):  # embers on the wind
-        c.dot(rnd.randrange(W), rnd.randrange(48, 122), rgb(rnd.choice(["#c05626", "#8a2f2c", "#d8923a"])))
-    c.walkers([y + 3 for y in road], rgb("#1a1024"), 0.22, rgb("#0f0b16"))
+        c.dot(rng.randrange(W),rng.randrange(63),rgb("#79778a"))
+    c.disc(226,40,14,rgb("#c8a77e"))
+    c.cloud(204,48,rgb("#665366"))
+    c.land(peaks(99,[(20,50),(100,20),(178,28),(275,45)],.68,8),rgb("#292336"))
+    c.land([97]*W,rgb("#1c2737"))
+    for _ in range(420):
+        x,y=rng.randrange(W),rng.randrange(98,149)
+        draw.line((x,y,x+rng.randrange(2,11),y),"#ab7957" if abs(x-225)<rng.randrange(15) else "#344055")
+    for x,y in [(14,101),(52,102),(97,100),(145,103),(181,101),(269,105),(71,115),(125,116)]:
+        draw.polygon([(x-22,y-9),(x+21,y-9),(x+13,y),(x-16,y)],"#180f1d")
+        draw.line((x,y-8,x,y-36),"#120f1b",2)
+        draw.polygon([(x-1,y-33),(x-14,y-30),(x-16,y-13),(x-1,y-13)],"#863128")
+        for i in range(15):
+            a=x+rng.randrange(-16,17)
+            h=rng.randrange(4,25)
+            draw.polygon([(a-4,y-9),(a+4,y-9),(a+2,y-13),(a+6,y-h-8)],"#ce4024")
+            draw.polygon([(a-2,y-9),(a+2,y-9),(a+2,y-h//2-9)],rng.choice(["#d66025","#db8033"]))
+            draw.point((a+8,y-h-14),"#ff9430")
+            b=y+rng.randrange(1,15)
+            draw.line((a,b,a+5,b),"#884134")
+    c.land(ridge(132,[(7,49,3),(4,24,1)]),rgb("#141823"),rgb("#6f3933"),5)
+
+
+def scene(lord, dark):
+    c=Canvas()
+    draw=ImageDraw.Draw(c.img)
+    rng=random.Random(208)
+    color,party=PARTIES[lord]
+    if dark:
+        fleet(c,draw,rng)
+    else:
+        garden(c,draw,rng,color)
+    for i,name in enumerate(party.split()):
+        x,y=147+i*29,116+(i%2)*3
+        draw.ellipse((x,y+22,x+24,y+25), "#080d17" if dark else "#c39168")
+        rows,pal=sprites.figure(name)
+        c.sprite(rows,pal,x,y,rgb("#271821" if dark else "#ffdbac"),.38)
     return c.img
 
 
-def pagoda(c, x, y, wall, roof):
-    for level in range(5):
-        half, top = 7 - level, y - level * 6
-        for dy in range(4):
-            for dx in range(-half + 2, half - 1):
-                c.dot(x + dx, top - dy, wall)
-        for dx in range(-half - 1, half + 2):
-            c.dot(x + dx, top - 4, roof)
-        for dx in range(-half + 1, half):
-            c.dot(x + dx, top - 5, roof)
-    for dy in range(5):
-        c.dot(x, y - 30 - dy, roof)
-
-
-def day():
-    c, rnd = Canvas(), random.Random(11)
-    c.sky(["#f7eeda", "#f8ebd2", "#f8e4c4", "#f7dab4", "#f3cda4"], 104)
-    c.disc(226, 50, 12, rgb("#eba78a"))
-    for x, y, s in ((188, 62, 1.1), (236, 45, 1), (40, 30, 1.4), (120, 46, 1)):
-        c.cloud(x, y, rgb("#fffaf0"), s)
-    for i in range(5):  # geese, going the same way
-        for side in (-1, 1):
-            x, y = 174 - i * 5, 44 + side * i * 2
-            for dx, dy in ((-1, -1), (0, 0), (1, -1)):
-                c.dot(x + dx, y + dy, rgb("#a08468"))
-    c.land(peaks(106, [(18, 30), (58, 44), (104, 28), (170, 36), (214, 22), (268, 46)], 0.95, 4), rgb("#c3d6c8"), rgb("#d6e2d2"), 16)
-    c.land(peaks(110, [(0, 22), (40, 18), (88, 30), (136, 16), (190, 14), (240, 26), (298, 24)], 0.8, 9), rgb("#a9c8ba"), rgb("#bdd5c6"), 10)
-    pagoda(c, 88, 84, rgb("#e8c89c"), rgb("#b8694e"))
-    c.land(ridge(112, [(6, 34, 0.5), (2, 13, 1)]), rgb("#e6bd88"), rgb("#f2d3a2"), 9)
-    c.land(ridge(119, [(5, 27, 2.6), (1.5, 11, 0)]), rgb("#deb07a"), rgb("#ecc896"), 9)
-    road = ridge(128, [(2.5, 38, 0.4), (1.2, 15, 2)])
-    c.land(road, rgb("#ecca98"))
-    for x in range(W):
-        for y in range(round(road[x]), round(road[x]) + 7):
-            if (y - road[x]) * 2.2 < BAYER[y % 4][x % 4]:
-                c.dot(x, y, rgb("#f6dfb6"))
-    for k in range(5):  # wind ripples
-        for x in range(W):
-            if (x + k * 17) % 46 < 30:
-                c.dot(x, 144 + k * 7 + 1.6 * math.sin(x / 9 + k), rgb("#e0b880"))
-    c.walkers([y + 3 for y in road], rgb("#f3dcb4"), 0.10, rgb("#cfa06c"))
-    return c.img
-
-
-if __name__ == "__main__":
+if __name__=="__main__":
     os.makedirs(OUT, exist_ok=True)
-    for name, draw in (("dark", night), ("light", day)):
-        path = os.path.join(OUT, f"scene-{name}.png")
-        draw().resize((W * SCALE, H * SCALE), Image.NEAREST).save(path, optimize=True)
-        print("wrote", os.path.normpath(path))
+    for lord in PARTIES:
+        for mode in ["light","dark"]:
+            img=scene(lord,mode=="dark")
+            img.resize((W*SCALE,H*SCALE),Image.NEAREST).save(os.path.join(OUT,f"scene-{lord}-{mode}.png"))

@@ -1,0 +1,266 @@
+{
+  "id": "root",
+  "cloned_from": {
+    "name": "main",
+    "version": "0.1.16"
+  },
+  "type": "row",
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "children": [
+        {
+          "id": "brand",
+          "type": "block",
+          "content": {
+            "mod": "workspace-chrome"
+          },
+          "size": {
+            "px": 46
+          },
+          "window_drag": true
+        },
+        {
+          "id": "sidebar-lists",
+          "type": "column",
+          "children": [
+            {
+              "id": "spaces",
+              "type": "block",
+              "content": {
+                "mod": "sanguo-spaces"
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 90
+            },
+            {
+              "id": "agents",
+              "type": "block",
+              "content": {
+                "mod": "sanguo-agents"
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 90
+            }
+          ]
+        },
+        {
+          "id": "sidebar-footer",
+          "type": "block",
+          "content": {
+            "mod": "workspace-chrome",
+            "props": {
+              "footer": true
+            }
+          },
+          "size": {
+            "px": 69
+          }
+        }
+      ],
+      "size": {
+        "px": 268
+      },
+      "min": 44,
+      "max": 480,
+      "background": "chrome",
+      "resizable": false
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "children": [
+        {
+          "id": "tabs",
+          "type": "block",
+          "content": {
+            "mod": "tabs"
+          },
+          "size": {
+            "px": 42
+          },
+          "window_drag": true
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "children": [
+            {
+              "id": "main",
+              "type": "block",
+              "content": {
+                "tab": "active",
+                "pane": {
+                  "header": {
+                    "content": {
+                      "mod": "pane"
+                    },
+                    "reveal": "always",
+                    "height": 30,
+                    "position": "top"
+                  },
+                  "background": "#00000000",
+                  "border": {
+                    "width": 1,
+                    "color": "border"
+                  },
+                  "focus": {
+                    "width": 1,
+                    "color": "accent"
+                  },
+                  "radius": 10,
+                  "gap": 8,
+                  "lone": true
+                }
+              }
+            },
+            {
+              "id": "panel",
+              "type": "column",
+              "children": [
+                {
+                  "id": "panel-body",
+                  "type": "stack",
+                  "children": [
+                    {
+                      "id": "files",
+                      "type": "block",
+                      "content": {
+                        "mod": "files"
+                      }
+                    },
+                    {
+                      "id": "changes",
+                      "type": "block",
+                      "content": {
+                        "mod": "changes"
+                      }
+                    }
+                  ],
+                  "active": "files"
+                }
+              ],
+              "size": {
+                "px": 368
+              },
+              "min": 280,
+              "max": 900,
+              "hidden": true
+            }
+          ],
+          "padding": 8,
+          "gap": 8
+        },
+        {
+          "id": "status",
+          "type": "block",
+          "content": {
+            "mod": "sanguo-status"
+          },
+          "size": {
+            "px": 36
+          }
+        }
+      ],
+      "resizable": false
+    }
+  ],
+  "background": {
+    "image": "backgrounds/three-kingdoms/scene-liubei-light.png",
+    "fit": "cover"
+  },
+  "terminal_opacity": 0.5,
+  "terminal_padding": [
+    14,
+    12
+  ],
+  "divider": {
+    "width": 1,
+    "color": "border"
+  },
+  "titlebar": "none",
+  "traffic_lights": [
+    12,
+    16
+  ],
+  "toast": "sanguo-toast",
+  "options": {
+    "lord": {
+      "kind": "choice",
+      "label": "Lord · 主公",
+      "description": "Choose your camp. 选择主公及麾下将士。",
+      "default": "liubei",
+      "choices": [
+        {
+          "value": "liubei",
+          "label": "Liu Bei · 刘备"
+        },
+        {
+          "value": "caocao",
+          "label": "Cao Cao · 曹操"
+        },
+        {
+          "value": "sunquan",
+          "label": "Sun Quan · 孙权"
+        }
+      ]
+    },
+    "language": {
+      "kind": "choice",
+      "label": "Language · 语言",
+      "description": "Names, status words and toasts. 角色名、状态文案和通知的语言。",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": "System · 跟随系统"
+        },
+        {
+          "value": "zh",
+          "label": "中文"
+        },
+        {
+          "value": "en",
+          "label": "English"
+        }
+      ]
+    },
+    "backdrop": {
+      "kind": "choice",
+      "label": "Backdrop · 背景",
+      "description": "What shows behind the terminals. 终端后面的背景。",
+      "default": "scene",
+      "choices": [
+        {
+          "value": "scene",
+          "label": "Campaign · 三国风云"
+        },
+        {
+          "value": "glow",
+          "label": "Glow · 光点"
+        },
+        {
+          "value": "map",
+          "label": "Map · 天下地图"
+        }
+      ]
+    },
+    "usage": {
+      "kind": "switch",
+      "label": "Model usage · 模型用量",
+      "description": "Show Claude, Codex and Gemini limits in the status bar. 在状态栏显示额度。",
+      "default": true
+    }
+  },
+  "theme": {
+    "light": "sanguo-day",
+    "dark": "sanguo-night"
+  },
+  "ui_font": ".SystemUIFont",
+  "preview": "layouts/three-kingdoms.png"
+}

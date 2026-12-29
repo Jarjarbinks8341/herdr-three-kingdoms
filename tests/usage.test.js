@@ -1,7 +1,7 @@
 // Run with: node --test tests/usage.test.js
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatReset, parseClaude, parseCodex, parseGemini } from "../mods/pilgrims-status/usage.js";
+import { formatReset, parseClaude, parseCodex, parseGemini } from "../mods/sanguo-status/usage.js";
 
 const claude = (...lines) => JSON.stringify({ result: ["You are currently using your subscription", "", ...lines].join("\n") });
 

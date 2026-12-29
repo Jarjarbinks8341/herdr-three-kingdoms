@@ -2,8 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { WORDS, wordsFor, parseLanguage, displayName } from "../mods/pilgrims/words.js";
-import { HEROES } from "../mods/pilgrims/casting.js";
+import { WORDS, wordsFor, parseLanguage, displayName } from "../mods/sanguo-agents/words.js";
+import { HEROES } from "../mods/sanguo-agents/casting.js";
 
 const shape = (v) => (v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, shape(v[k])])) : typeof v);
 
@@ -34,22 +34,21 @@ test("reads the system's first language", () => {
 });
 
 test("an edition has its own name", () => {
-  assert.equal(displayName(WORDS.en, "wukong", { sprite: "wukong-macaque" }), "Six-Eared Macaque");
-  assert.equal(displayName(WORDS.zh, "wukong", { name: "old", sprite: "wukong-rare" }), "斗战胜佛");
-  assert.equal(displayName(WORDS.en, "nezha", null), "Nezha");
+  assert.equal(displayName(WORDS.zh, "guanyu", { name: "old", sprite: "guanyu-rare" }), "武圣关公");
+  assert.equal(displayName(WORDS.en, "machao", null), "Ma Chao");
   assert.equal(displayName(WORDS.en, undefined, undefined), "");
 });
 
 test("the mods and the option hold no words of their own", () => {
-  for (const mod of ["pilgrims", "pilgrims-toast", "pilgrims-status"]) {
+  for (const mod of ["sanguo-agents", "sanguo-toast", "sanguo-status"]) {
     assert.doesNotMatch(readFileSync(new URL(`../mods/${mod}/main.js`, import.meta.url), "utf8"), /[\u4e00-\u9fff]/, mod);
   }
-  const { language } = JSON.parse(readFileSync(new URL("../layouts/journey-west.json", import.meta.url), "utf8")).options;
+  const { language } = JSON.parse(readFileSync(new URL("../layouts/three-kingdoms.json", import.meta.url), "utf8")).options;
   assert.deepEqual(language.choices.map((c) => c.value), ["auto", ...Object.keys(WORDS)]);
 });
 
 test("the copies of words.js are the same", () => {
   const read = (mod) => readFileSync(new URL(`../mods/${mod}/words.js`, import.meta.url), "utf8");
-  assert.equal(read("pilgrims-toast"), read("pilgrims"));
-  assert.equal(read("pilgrims-status"), read("pilgrims"));
+  assert.equal(read("sanguo-toast"), read("sanguo-agents"));
+  assert.equal(read("sanguo-status"), read("sanguo-agents"));
 });

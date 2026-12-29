@@ -1,79 +1,66 @@
-<p align="center"><img src="docs/cast.png" alt="唐僧、悟空、八戒、沙僧、哪吒、二郎神、牛魔王、白龙马的像素头像" width="900"></p>
-
-# 西游记 · Journey to the West for Herdr
+# Herdr 三国演义
 
 [English](README.md) | 中文
 
-[Herdr](https://herdr.dev) 桌面版的西游记布局：你的主 agent 是唐僧，它派出去的 worker 是徒弟。
-改编自 joaovitorwoliveira 的 [Middle-earth for Herdr](https://github.com/joaovitorwoliveira/herdr-middle-earth)（MIT）。
+你是天子。在 **设置 → 外观 → 主公** 选择刘备、曹操或孙权。领队的智能体担任主公，手下的助手化身本阵营的将士。展开队伍可以看到助手的任务和远程机器名。
 
-![深色：夜里的火焰山](docs/night-zh.png)
+![三方阵营与吕布，按下表顺序排列](docs/cast.png)
 
-![浅色：敦煌](docs/day-zh.png)
+| 主公 | 麾下将士与角色 ID |
+| --- | --- |
+| 刘备 liubei | 关羽 guanyu、张飞 zhangfei、诸葛亮 zhugeliang、赵云 zhaoyun、马超 machao、魏延 weiyan、黄忠 huangzhong |
+| 曹操 caocao | 郭嘉 guojia、许褚 xuchu、典韦 dianwei、张辽 zhangliao、夏侯惇 xiahoudun、司马懿 simayi |
+| 孙权 sunquan | 周瑜 zhouyu、陆逊 luxun、吕蒙 lumeng、甘宁 ganning、太史慈 taishici、黄盖 huanggai |
 
-## 角色
+主公默认刘备。系统优先挑选带助手的顶层智能体，其次是新出现的顶层 Claude Code。将士随机分配，阵营里还有空闲角色就不会重复。**吕布 lubu** 只在深色模式下参与抽选，切回浅色后仍会留任。重启保留角色，换主公会立即重新分配自动角色。
 
-- **师父：唐僧。** 同时只有一位。优先给手下有 worker 的 agent，其次给没有上级的 Claude。
-- **徒弟：悟空、八戒、沙僧、白龙马、哪吒、二郎神。** 随机分配，全部上场之前不重复。
-- **牛魔王** 只在深色模式下出现。
-- 由师父派出的 worker 会带着头像挂在师父下面；在别的机器上的会标出机器名。
-
-想指定角色，给终端加标签：
+想让某位将士一直跟着你，可以跨阵营指定角色。下列命令分别在启动时和启动后指定，换主公也保留。
 
 ```sh
-hc run --bg --label west.role=nezha agy     # 启动时指定
-hc label t7 west.role=bajie                 # 之后再改
+hc run --bg --label sanguo.role=zhugeliang agy
+hc label t7 sanguo.role=guanyu
 ```
 
-可用的名字：`tangseng` `wukong` `bajie` `wujing` `bailongma` `nezha` `erlang` `niumowang`。
+## 营中动态
 
-| 状态 | 徒弟 | 唐僧 |
-|---|---|---|
-| 工作中 | 取经路上 → 翻山越岭（10 分钟）→ 深入妖洞（30 分钟）→ 九九八十一难（1 小时） | 调度徒弟 |
-| 空闲 | 打坐歇息 | 诵经打坐 |
-| 完成 | 取回真经 | 功德圆满 |
-| 等你回复 | 求佛祖示下 | 求佛祖示下 |
+| 状态 | 将士 | 主公 |
+| --- | --- | --- |
+| 工作中 | 领兵出征 → 安营扎寨（10 分钟）→ 两军鏖战（30 分钟）→ 六出祁山（60 分钟） | 运筹 |
+| 空闲 | 养精蓄锐 | 观望 |
+| 完成 | 得胜回营 | 功成 |
+| 受阻 | 请天子圣裁 | 候旨 |
 
-## 成佛版
+主卡片和助手行都使用 36px 半身像。右下角的金色箭头表示出征，红色感叹号表示请旨，绿色对勾表示得胜。休整时人物垂眼，出征和休整各有两帧轻微动作。
 
-<p align="center"><img src="docs/rare.png" alt="金色佛光版头像" width="900"></p>
+每次新分配有 10% 概率获得金框、金饰和专属称号，如武圣关公、忠武侯。每人都有取材于小说情节的原创报捷和请示台词。程序坞角标显示等候裁决的人数。
 
-每个新 agent 有 10% 的机会抽到成佛版，比如斗战胜佛、净坛使者。悟空另有 1% 的机会其实是**六耳猕猴**。
+![金色稀有形象](docs/rare.png)
 
-## 其他
+在**设置 → 外观**还可以切换语言（跟随系统、中文或英文）、状态栏模型用量和背景。白天桃园军旗映山，夜里赤壁火船照江。每位主公都带三名将士，也可以选择简洁的光点背景。
 
-- **语言：** 中文或英文，默认跟随系统，在 Settings > Look 的 Language 里切换。英文界面里，状态单独占一行。
-- **背景：** 师徒四人走在取经路上，深色是夜里的火焰山，浅色是敦煌沙漠。仔细看看那个月亮。想要简单一点，在 Settings > Look 的 Backdrop 里换成光点。
-- **空间徽章：** 花果山、天宫、龙宫、五行山、火焰山、盘丝洞、灵山。
-- **主题：** 浅色是敦煌，深色是夜里的火焰山。
-- **状态栏：** 各状态的人数，以及 Claude、Codex、Gemini 的额度（可在 Settings > Look 关闭）。
+![桃园](backgrounds/three-kingdoms/scene-liubei-light.png)
+![赤壁](backgrounds/three-kingdoms/scene-sunquan-dark.png)
+
+在**设置 → 外观 → 背景**选择**天下地图**，即可查看原创像素地图。地图描绘约公元 219 年的局势，势力边界为近似示意。魏城为蓝色，蜀城为绿色，吴城为红色。所选主公的城池略亮，地图随系统外观切换昼夜。
+
+![刘备视角的天下地图](docs/map.png)
+
+空间徽章依次为桃园、虎牢关、卧龙岗、赤壁、长坂坡、铜雀台、五丈原。
 
 ## 安装
 
-也可以让你的 agent 从 https://herdr.dev/layouts/Jarjarbinks8341/herdr-journey-west 添加，或者自己安装：
-
-在 macOS、Herdr 0.1.21 和 0.1.23 上测试过。需要 `bash` 和 `python3`。
+先打开一次 [Herdr](https://herdr.dev)。在装有 Git、Bash 和 Python 3 的 macOS 或 Linux 上执行：
 
 ```sh
+git clone https://github.com/Jarjarbinks8341/herdr-three-kingdoms
+cd herdr-three-kingdoms
 ./install.sh
 ```
 
-被替换的文件会移到 `~/.config/herdr-app/backups/`。如果装了 skillshare 面板，会自动保留。`ctrl-shift-l` 切换布局。
+被替换的文件会备份到 `~/.config/herdr-app/backups/three-kingdoms-<时间戳>/`，已有的 skillshare 面板会保留。可用 `HERDR_APP_HOME` 指定其他配置目录。
 
-## 修改头像
+Herdr 正在运行且命令行工具可用时会自动切换布局。也可以按 Ctrl-Shift-L 选择 `three-kingdoms`。绘图、翻译、测试与平台说明见 [RECIPE.md](RECIPE.md)。
 
-界面文字都在 `mods/pilgrims/words.js`。改完后把它复制到 `mods/pilgrims-toast/` 和 `mods/pilgrims-status/`，因为 mod 之间不能互相引用文件。
+## 致谢
 
-头像都是 `tools/sprites.py` 里的 24x24 字符网格，由代码生成，没有使用网上的图片。
-
-```sh
-python3 tools/sprites.py sheet.png   # 重新生成，并输出一张总览图（需要 Pillow）
-python3 tools/cast.py                # README 和布局预览图
-python3 tools/scenes.py              # 取经路背景
-python3 tools/halftone.py            # 光点背景
-node --test tests/*.test.js
-```
-
-## 许可证
-
-MIT，见 [LICENSE](LICENSE)。
+改编自 Jarjarbinks8341 的 [Journey to the West](https://github.com/Jarjarbinks8341/herdr-journey-west) 和 joaovitorwoliveira 的 [Middle-earth](https://github.com/joaovitorwoliveira/herdr-middle-earth)。采用 [MIT 许可](LICENSE)。

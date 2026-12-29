@@ -2,12 +2,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { backdropFor } from "../mods/sanguo-spaces/backdrop.js";
 import { inflateSync } from "node:zlib";
 
 const ROOT = new URL("../", import.meta.url);
 const json = (path) => JSON.parse(readFileSync(new URL(path, ROOT), "utf8"));
-const THEMES = { light: json("themes/west-day.json"), dark: json("themes/west-night.json") };
-const LAYOUT = json("layouts/journey-west.json");
+const THEMES = { light: json("themes/sanguo-day.json"), dark: json("themes/sanguo-night.json") };
+const LAYOUT = json("layouts/three-kingdoms.json");
 const SURFACES = ["chrome", "canvas", "popover", "selected"];
 const TEXT = 4.5; // WCAG AA, body text
 const SECONDARY = 3; // WCAG AA, large text and non-text UI: dim labels, accents
@@ -51,12 +52,33 @@ function pixels(path) {
       out[y * stride + x] = (raw[y * (stride + 1) + 1 + x] + predictor) & 255;
     }
   }
-  const list = [];
-  for (let i = 0; i < out.length; i += 3) list.push([out[i], out[i + 1], out[i + 2]]);
-  return { width, height, list };
+  return { width, height, out };
 }
 
+const LORDS = ["liubei", "caocao", "sunquan"];
+const BACKDROPS = ["scene", "glow", "map"];
+
+test("the map is an optional third backdrop", () => {
+  const { backdrop } = LAYOUT.options;
+  assert.equal(backdrop.default, "scene");
+  assert.deepEqual(backdrop.choices.map(choice => choice.value), BACKDROPS);
+  assert.equal(backdrop.choices[2].label, "Map · 天下地图");
+  assert.deepEqual(backdropFor({}, false), LAYOUT.background);
+  assert.deepEqual(backdropFor({lord:"unknown", backdrop:"map"}, true),
+    {image:"backgrounds/three-kingdoms/map-liubei-dark.png", fit:"cover"});
+});
+
 for (const [appearance, t] of Object.entries(THEMES)) {
+  for (const lord of LORDS) for (const backdrop of BACKDROPS) {
+    test(`${lord} / ${appearance} / ${backdrop} resolves to the right file`, () => {
+      const prefix = backdrop === "glow" ? "" : `${backdrop}-${lord}-`;
+      assert.deepEqual(backdropFor({lord, backdrop}, appearance === "dark"), {
+        image: `backgrounds/three-kingdoms/${prefix}${appearance}.png`,
+        fit: "cover",
+      });
+    });
+  }
+
   test(`${appearance}: text reads on every panel`, () => {
     for (const surface of SURFACES) {
       const on = rgb(t.colors[surface]);
@@ -71,20 +93,25 @@ for (const [appearance, t] of Object.entries(THEMES)) {
     }
   });
 
-  for (const kind of ["scene-", ""]) test(`${appearance}: terminal text reads over ${kind || "glow-"}backdrop`, () => {
+  for (const kind of ["", ...LORDS.flatMap(lord => [`scene-${lord}-`, `map-${lord}-`])]) test(`${appearance}: terminal text reads over ${kind || "glow-"}backdrop`, () => {
     const opacity = LAYOUT.terminal_opacity;
     const bg = rgb(t.background);
     const fg = rgb(t.foreground);
-    const path = `backgrounds/journey-west/${kind}${appearance}.png`;
-    const { width, height, list } = pixels(path);
+    const path = `backgrounds/three-kingdoms/${kind}${appearance}.png`;
+    const { width, height, out } = pixels(path);
     assert.deepEqual([width, height], BACKDROP_SIZE, path);
-    const seen = new Map();
-    const ratios = list.map((px) => {
-      const key = px.join();
-      if (!seen.has(key)) seen.set(key, contrast(fg, bg.map((c, i) => opacity * c + (1 - opacity) * px[i])));
-      return seen.get(key);
-    }).sort((a, b) => a - b);
-    const ratio = ratios[Math.floor(ratios.length * SPECKS)];
-    assert.ok(ratio >= TEXT, `${path}: ${ratio.toFixed(2)}:1`);
+    // Count pixels per color to avoid allocating millions of RGB arrays per scene.
+    const counts = new Map();
+    for (let i = 0; i < out.length; i += 3) {
+      const color = out.readUIntBE(i, 3);
+      counts.set(color, (counts.get(color) ?? 0) + 1);
+    }
+    let below = 0;
+    for (const [color, count] of counts) {
+      const px = [color >> 16, color >> 8 & 255, color & 255];
+      const ratio = contrast(fg, bg.map((c, i) => opacity * c + (1 - opacity) * px[i]));
+      if (ratio < TEXT) below += count;
+    }
+    assert.ok(below <= width * height * SPECKS, `${path}: ${below} low contrast pixels`);
   });
 }
