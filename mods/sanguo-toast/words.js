@@ -34,6 +34,8 @@ const zh = {
     "ganning": "甘宁",
     "taishici": "太史慈",
     "huanggai": "黄盖",
+    "menghuo": "孟获",
+    "zhurong": "祝融夫人",
     "lubu": "吕布"
   },
   editions: { rare: {
@@ -63,6 +65,8 @@ const zh = {
     "ganning": "锦帆贼",
     "taishici": "神亭猛将",
     "huanggai": "苦肉老将",
+    "menghuo": "南蛮王",
+    "zhurong": "火神后裔",
     "lubu": "飞将军"
   } },
   master: "主公",
@@ -190,6 +194,14 @@ const zh = {
       "done": "{name}：火船已撞入曹营！",
       "blocked": "{name}：苦肉计要紧，这顿打挨不挨？"
     },
+    "menghuo": {
+      "done": "{name}：这一仗我赢了，不用再擒！",
+      "blocked": "{name}：我还不服！再放我一回如何？"
+    },
+    "zhurong": {
+      "done": "{name}：飞刀出手，连擒二将！",
+      "blocked": "{name}：夫君又被擒了，换我出战？"
+    },
     "lubu": {
       "done": "{name}：辕门一箭，正中戟枝！",
       "blocked": "{name}：赤兔已备，今日替谁出战？"
@@ -225,6 +237,8 @@ const en = {
     "ganning": "Gan Ning",
     "taishici": "Taishi Ci",
     "huanggai": "Huang Gai",
+    "menghuo": "Meng Huo",
+    "zhurong": "Lady Zhurong",
     "lubu": "Lü Bu"
   },
   editions: { rare: {
@@ -254,6 +268,8 @@ const en = {
     "ganning": "Brocade Pirate",
     "taishici": "Hero of Shenting",
     "huanggai": "Scarred Veteran",
+    "menghuo": "King of the South",
+    "zhurong": "Heir of the Fire God",
     "lubu": "Flying General"
   } },
   master: "Lord",
@@ -377,6 +393,14 @@ const en = {
     "huanggai": {
       "done": "{name}: My fireships struck Cao’s fleet!",
       "blocked": "{name}: Shall I take the beating to sell our ruse?"
+    },
+    "menghuo": {
+      "done": "{name}: I won this one. No need to catch me again!",
+      "blocked": "{name}: I still won’t yield! Let me go once more?"
+    },
+    "zhurong": {
+      "done": "{name}: My knives flew. Two generals taken!",
+      "blocked": "{name}: They caught my husband again. Shall I ride out?"
     },
     "lubu": {
       "done": "{name}: My arrow struck the halberd at the gate!",

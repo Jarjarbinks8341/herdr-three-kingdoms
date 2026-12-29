@@ -2,9 +2,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { pickHero, drawEdition, castPlayers, CAMPS, HEROES } from "../mods/sanguo-agents/casting.js";
+import { pickHero, drawEdition, castPlayers, CAMPS, HEROES, OUTSIDERS } from "../mods/sanguo-agents/casting.js";
 
 const OFFICERS = CAMPS.liubei;
+const byDay = (lord) => [...CAMPS[lord], "menghuo", "zhurong"];
 const NEVER = () => 0.999; // no edition, last of the pool
 const player = (address, extra = {}) => ({ address, parent: null, claude: false, role: null, ...extra });
 const cast = (players, stored = {}, options = {}) => castPlayers(players, stored, {}, { random: NEVER, ...options });
@@ -23,7 +24,7 @@ test("editions", () => {
 test("Claude leads and the workers it starts are officers", () => {
   const { cast: c } = cast([player("t3", { claude: true }), player("mini/t14", { parent: "t3" }), player("t5", { parent: "t3", claude: true })]);
   assert.equal(c.t3, "liubei");
-  assert.ok(OFFICERS.includes(c["mini/t14"]) && OFFICERS.includes(c.t5));
+  assert.ok(byDay("liubei").includes(c["mini/t14"]) && byDay("liubei").includes(c.t5));
   assert.notEqual(c["mini/t14"], c.t5);
 });
 
@@ -60,6 +61,16 @@ test("the Lu Bu only comes at night", () => {
   assert.ok(Object.values(cast(all, {}, { dark: true }).cast).includes("lubu"));
 });
 
+test("the outsiders may join any lord, by day too, and stay after a restart", () => {
+  for (const lord of Object.keys(CAMPS)) {
+    const players = byDay(lord).map((_, i) => player(`t${i}`));
+    const first = cast(players, {}, { lord });
+    assert.deepEqual(Object.values(first.cast).sort(), byDay(lord).sort());
+    assert.equal(cast(players, first.cast, { lord }).changed, false);
+  }
+  assert.ok(OUTSIDERS.every((hero) => !Object.values(CAMPS).flat().includes(hero)));
+});
+
 test("every character and edition has its art in every state", () => {
   const bases = [...HEROES, ...HEROES.map((h) => `${h}-rare`)];
   for (const b of bases) {
@@ -83,7 +94,7 @@ for (const lord of Object.keys(CAMPS)) test(lord + " casts its full camp and kee
   assert.equal(result.cast.lead,next);
   assert.equal(result.cast.pin,"lubu");
   assert.deepEqual(result.rare, {pin:{sprite:"lubu-rare"}});
-  for (const p of players.slice(2)) assert.ok(CAMPS[next].includes(result.cast[p.address]));
+  for (const p of players.slice(2)) assert.ok(byDay(next).includes(result.cast[p.address]));
 });
 
 test("a labeled lord leaves one automatic command slot, even after a switch", () => {
@@ -92,7 +103,7 @@ test("a labeled lord leaves one automatic command slot, even after a switch", ()
   const next = cast(players, first.cast, {sources:first.origins, lord:"caocao"});
   assert.equal(next.cast.fixed, "caocao");
   assert.equal(next.cast.lead, "caocao");
-  assert.ok(CAMPS.caocao.includes(next.cast.other));
+  assert.ok(byDay("caocao").includes(next.cast.other));
   assert.equal(Object.values(next.origins).filter(s => s === "manager").length, 1);
 });
 

@@ -4,7 +4,9 @@ export const CAMPS = {
     "zhangliao", "yujin", "zhanghe", "yuejin", "xuhuang"],
   sunquan: ["zhouyu", "luxun", "lumeng", "ganning", "taishici", "huanggai"],
 };
-export const HEROES = [...Object.keys(CAMPS), ...Object.values(CAMPS).flat(), "lubu"];
+// They serve no lord and may turn up under any of them. Lü Bu only comes at night.
+export const OUTSIDERS = ["menghuo", "zhurong", "lubu"];
+export const HEROES = [...Object.keys(CAMPS), ...Object.values(CAMPS).flat(), ...OUTSIDERS];
 export const ROLE_LABEL = "sanguo.role";
 export const RARE_CHANCE = 0.1;
 
@@ -32,7 +34,7 @@ export function castPlayers(players, stored, storedRare, {
   // A caller restoring a plain cast may lack provenance.
   if (!sources) for (const [address, hero] of Object.entries(cast)) {
     if (hero === lord) origins[address] = "manager";
-    else if (CAMPS[lord].includes(hero) || hero === "lubu") origins[address] = lord;
+    else if (CAMPS[lord].includes(hero) || OUTSIDERS.includes(hero)) origins[address] = lord;
   }
   let changed = false;
   const assign = (address, hero, source) => {
@@ -63,7 +65,7 @@ export function castPlayers(players, stored, storedRare, {
     }
     assign(manager.address, lord, "manager");
   }
-  const pool = dark ? [...CAMPS[lord], "lubu"] : CAMPS[lord];
+  const pool = [...CAMPS[lord], ...OUTSIDERS.filter(hero => dark || hero !== "lubu")];
   const redraw = free.filter(p => p !== manager && origins[p.address] !== lord);
   for (const p of redraw) delete cast[p.address];
   for (const p of redraw) assign(p.address, pickHero(pool, Object.values(cast), random), lord);

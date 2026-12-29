@@ -4,7 +4,7 @@ English | [中文](README.zh.md)
 
 You are the Emperor. Pick **Liu Bei**, **Cao Cao** or **Sun Quan** under **Settings → Look → Lord**. Your lead agent becomes that lord. Its helpers appear beneath it as officers of the same camp, with their task and remote machine when applicable.
 
-![The three camps and Lü Bu, in roster order](docs/cast.png)
+![The three camps and the outsiders, in roster order](docs/cast.png)
 
 | Lord | Officers in portrait order |
 | --- | --- |
@@ -12,9 +12,9 @@ You are the Emperor. Pick **Liu Bei**, **Cao Cao** or **Sun Quan** under **Setti
 | Cao Cao · caocao | Guo Jia, Xu Chu, Dian Wei, Xiahou Dun, Sima Yi, and the Five Elite Generals: Zhang Liao, Yu Jin, Zhang He, Yue Jin, Xu Huang |
 | Sun Quan · sunquan | Zhou Yu, Lu Xun, Lü Meng, Gan Ning, Taishi Ci, Huang Gai |
 
-A top-level agent with helpers gets first claim on command, followed by a newly seen top-level Claude Code agent. Officers draw from the least-used names. **Lü Bu** joins the draw in dark mode. Returning to daylight keeps him. Assignments survive restarts. Changing lords immediately recasts the automatic roles.
+A top-level agent with helpers gets first claim on command, followed by a newly seen top-level Claude Code agent. Officers draw from the least-used names. **Meng Huo** and **Lady Zhurong** serve no lord and may turn up under any of them. **Lü Bu** joins the draw in dark mode. Returning to daylight keeps him. Assignments survive restarts. Changing lords immediately recasts the automatic roles.
 
-To keep a particular character across camp changes, label the terminal. Any camp is fair game. Use the English name in lowercase without spaces or accents, including `lumeng` and `lubu`.
+To keep a particular character across camp changes, label the terminal. Any camp is fair game. Use the English name in lowercase without spaces or accents, including `lumeng`, `menghuo`, `zhurong` and `lubu`.
 
 ```sh
 hc run --bg --label sanguo.role=zhugeliang agy
