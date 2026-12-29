@@ -2,7 +2,8 @@ export const CAMPS = {
   liubei: ["guanyu", "zhangfei", "zhugeliang", "zhaoyun", "machao", "weiyan", "huangzhong"],
   caocao: ["guojia", "xuchu", "dianwei", "xiahoudun", "simayi",
     "zhangliao", "yujin", "zhanghe", "yuejin", "xuhuang"],
-  sunquan: ["zhouyu", "luxun", "lumeng", "ganning", "taishici", "huanggai"],
+  sunquan: ["zhouyu", "luxun", "lumeng", "taishici",
+    "huanggai", "ganning", "chengpu", "zhoutai", "lingtong", "dingfeng"],
 };
 // They serve no lord and may turn up under any of them. Lü Bu only comes at night.
 export const OUTSIDERS = ["menghuo", "zhurong", "lubu"];

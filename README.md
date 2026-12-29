@@ -10,7 +10,7 @@ You are the Emperor. Pick **Liu Bei**, **Cao Cao** or **Sun Quan** under **Setti
 | --- | --- |
 | Liu Bei · liubei | Guan Yu, Zhang Fei, Zhuge Liang, Zhao Yun, Ma Chao, Wei Yan, Huang Zhong |
 | Cao Cao · caocao | Guo Jia, Xu Chu, Dian Wei, Xiahou Dun, Sima Yi, and the Five Elite Generals: Zhang Liao, Yu Jin, Zhang He, Yue Jin, Xu Huang |
-| Sun Quan · sunquan | Zhou Yu, Lu Xun, Lü Meng, Gan Ning, Taishi Ci, Huang Gai |
+| Sun Quan · sunquan | Zhou Yu, Lu Xun, Lü Meng, Taishi Ci, and six tiger officers: Huang Gai, Gan Ning, Cheng Pu, Zhou Tai, Ling Tong, Ding Feng |
 
 A top-level agent with helpers gets first claim on command, followed by a newly seen top-level Claude Code agent. Officers draw from the least-used names. **Meng Huo** and **Lady Zhurong** serve no lord and may turn up under any of them. **Lü Bu** joins the draw in dark mode. Returning to daylight keeps him. Assignments survive restarts. Changing lords immediately recasts the automatic roles.
 

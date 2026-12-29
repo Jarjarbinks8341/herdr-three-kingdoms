@@ -38,7 +38,7 @@ for mod in mods/sanguo-*; do herdr-app check "$mod"; done
 The optional sheet uses a Chinese system font. Inspect the paired normal and rare portraits at 36px on both sidebar colors. The two 144px rows below each pair show the pixel work. Without a sheet argument the generator needs no fonts.
 
 - `tools/portraits.py` draws 23 busts on 48×48 grids. Each has a neutral pose, two working frames, two resting frames, blocked and done. The second animation frame shifts the portrait one pixel inside a stationary frame. Gold editions keep skin tones and add a gilt edge around the state color.
-- The exporter joins horizontal runs and vertically matching spans, then combines same-color rectangles into one SVG path. The 406 SVGs declare 36×36 for Herdr. The same generator writes 116 native notification PNGs at 192×192, the two galleries and the layout preview.
+- The exporter joins horizontal runs and vertically matching spans, then combines same-color rectangles into one SVG path. The 462 SVGs declare 36×36 for Herdr. The same generator writes 132 native notification PNGs at 192×192, the two galleries and the layout preview.
 - Cards and helpers display 36px portraits. The collapsed rail stays at 28px. At the default 268px width the card controls share the detail row, English status sits below the name and helper tasks have their own line.
 - `tools/sprites.py` holds the fixed 24px riverbank figures and writes only the seven 16×16 emblems displayed at 20px. Their IDs persist in `sanguo.emblems`. Run only the generator for the backdrop you intend to rebuild.
 

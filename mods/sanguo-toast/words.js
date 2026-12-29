@@ -34,6 +34,10 @@ const zh = {
     "ganning": "甘宁",
     "taishici": "太史慈",
     "huanggai": "黄盖",
+    "chengpu": "程普",
+    "zhoutai": "周泰",
+    "lingtong": "凌统",
+    "dingfeng": "丁奉",
     "menghuo": "孟获",
     "zhurong": "祝融夫人",
     "lubu": "吕布"
@@ -65,6 +69,10 @@ const zh = {
     "ganning": "锦帆贼",
     "taishici": "神亭猛将",
     "huanggai": "苦肉老将",
+    "chengpu": "江东元老",
+    "zhoutai": "以身护主",
+    "lingtong": "国士之风",
+    "dingfeng": "雪中短兵",
     "menghuo": "南蛮王",
     "zhurong": "火神后裔",
     "lubu": "飞将军"
@@ -194,6 +202,22 @@ const zh = {
       "done": "{name}：火船已撞入曹营！",
       "blocked": "{name}：苦肉计要紧，这顿打挨不挨？"
     },
+    "chengpu": {
+      "done": "{name}：老将出马，敌锋已挫！",
+      "blocked": "{name}：公瑾年少，老夫真要听他的？"
+    },
+    "zhoutai": {
+      "done": "{name}：主公已脱险，这点伤不算什么！",
+      "blocked": "{name}：身上十二处伤，再添一处可好？"
+    },
+    "lingtong": {
+      "done": "{name}：断后已毕，主公过桥了！",
+      "blocked": "{name}：甘宁就在眼前，先报仇还是先破敌？"
+    },
+    "dingfeng": {
+      "done": "{name}：雪中奋短兵，魏营已破！",
+      "blocked": "{name}：天寒地冻，可许卸甲持短刀？"
+    },
     "menghuo": {
       "done": "{name}：这一仗我赢了，不用再擒！",
       "blocked": "{name}：我还不服！再放我一回如何？"
@@ -237,6 +261,10 @@ const en = {
     "ganning": "Gan Ning",
     "taishici": "Taishi Ci",
     "huanggai": "Huang Gai",
+    "chengpu": "Cheng Pu",
+    "zhoutai": "Zhou Tai",
+    "lingtong": "Ling Tong",
+    "dingfeng": "Ding Feng",
     "menghuo": "Meng Huo",
     "zhurong": "Lady Zhurong",
     "lubu": "Lü Bu"
@@ -268,6 +296,10 @@ const en = {
     "ganning": "Brocade Pirate",
     "taishici": "Hero of Shenting",
     "huanggai": "Scarred Veteran",
+    "chengpu": "Elder of the East",
+    "zhoutai": "Shield of Sun Quan",
+    "lingtong": "Gallant of Wu",
+    "dingfeng": "Blades in the Snow",
     "menghuo": "King of the South",
     "zhurong": "Heir of the Fire God",
     "lubu": "Flying General"
@@ -393,6 +425,22 @@ const en = {
     "huanggai": {
       "done": "{name}: My fireships struck Cao’s fleet!",
       "blocked": "{name}: Shall I take the beating to sell our ruse?"
+    },
+    "chengpu": {
+      "done": "{name}: The old general rode out. Their vanguard broke!",
+      "blocked": "{name}: Zhou Yu is so young. Must I take his orders?"
+    },
+    "zhoutai": {
+      "done": "{name}: My lord is safe. These cuts are nothing!",
+      "blocked": "{name}: Twelve wounds already. Shall I take one more?"
+    },
+    "lingtong": {
+      "done": "{name}: I held the rear. My lord is over the bridge!",
+      "blocked": "{name}: Gan Ning is right there. Revenge first, or the enemy?"
+    },
+    "dingfeng": {
+      "done": "{name}: Short blades in the snow. Wei’s camp has fallen!",
+      "blocked": "{name}: It is freezing. May we drop armor and fight light?"
     },
     "menghuo": {
       "done": "{name}: I won this one. No need to catch me again!",
