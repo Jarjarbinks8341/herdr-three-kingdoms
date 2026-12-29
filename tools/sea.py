@@ -203,11 +203,16 @@ class Scroll:
         d.rectangle((x - 15, y - 22, x - 13, y - 20), p["skin"])
         d.line(q([(-14, -19), (15, -9)]), p["gold"], 1)  # sword at the waist
         d.rectangle((x - 6, y - 41, x + 3, y - 33), p["skin"])
-        d.polygon(q([(-7, -35), (-2, -35), (-4, -26), (-7, -28)]), "#241d22" if not self.dark else "#0d0b12")  # beard
-        d.point((x - 5, y - 38), "#241d22")
-        d.rectangle((x + 1, y - 41, x + 4, y - 34), "#2f2830" if not self.dark else "#0f0d15")
-        d.polygon(q([(-8, -42), (5, -42), (6, -47), (0, -50), (-3, -46), (-8, -45)]), "#2f2830" if not self.dark else "#17141f")
-        d.line(q([(-8, -42), (5, -42)]), p["gold"], 1)
+        hair = "#2f2830" if not self.dark else "#0f0d15"
+        d.polygon(q([(-7, -36), (0, -35), (2, -38), (3, -33), (-1, -30), (-6, -30)]), hair)  # full, short beard
+        d.line(q([(-6, -39), (-4, -39)]), hair)
+        d.point((x - 5, y - 38), hair)
+        d.polygon(q([(-6, -42), (3, -43), (5, -40), (4, -33), (2, -33), (1, -40), (-6, -41)]), hair)
+        d.rectangle((x - 3, y - 48, x + 2, y - 43), p["cloak"])  # small red crown, amber stone, gold pin
+        d.line(q([(-3, -43), (2, -43)]), p["gold"])
+        d.line(q([(-9, -46), (7, -46)]), p["gold"])
+        d.point((x - 9, y - 47), p["gold"])
+        d.rectangle((x - 2, y - 47, x - 1, y - 45), "#f0953a" if not self.dark else "#b8742e")
 
     def inscription(self, x, y, columns, name="操"):
         path = next((f for f in FONTS if os.path.exists(f)), None)
