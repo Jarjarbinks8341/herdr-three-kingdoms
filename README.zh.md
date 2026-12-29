@@ -36,7 +36,7 @@ hc label t7 sanguo.role=guanyu
 
 ![金色稀有形象](docs/rare.png)
 
-在**设置 → 外观**还可以切换语言（跟随系统、中文或英文）、状态栏模型用量和背景。白天桃园军旗映山，夜里赤壁火船照江。每位主公都带三名将士，也可以选择简洁的光点背景。
+在**设置 → 外观**还可以设置语言（跟随系统、中文或英文）、状态栏模型用量和背景。白天桃园军旗映山，夜里赤壁火船照江。画面中每位主公身边有三名将士。喜欢简洁的话，也可以选择光点背景。
 
 ![桃园](backgrounds/three-kingdoms/scene-liubei-light.png)
 ![赤壁](backgrounds/three-kingdoms/scene-sunquan-dark.png)
@@ -49,11 +49,11 @@ hc label t7 sanguo.role=guanyu
 
 ![夜晚的桃园结义](backgrounds/three-kingdoms/oath-dark.png)
 
-选择**观沧海**，是一幅取自曹操诗意的水墨山水：曹操立于碣石之上，白天红日出海，夜晚明月与星汉相映。
+选择**观沧海**，可以看到一幅取自曹操诗意的水墨山水：曹操立于碣石之上，白天红日出海，夜晚明月与星汉相映。
 
 ![曹操观沧海](backgrounds/three-kingdoms/sea-light.png)
 
-选择**北固望江**，是一幅青绿山水：孙权立于北固楼前，望着江上的东吴楼船。题字取自南宋辛弃疾怀孙权的词。
+选择**北固望江**，可以看到一幅青绿山水：孙权立于北固楼前，望着江上的东吴楼船。题字取自南宋辛弃疾怀孙权的词。
 
 ![孙权北固望江](backgrounds/three-kingdoms/river-light.png)
 
