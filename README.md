@@ -61,6 +61,10 @@ Choose **Beigu Tower** for Sun Quan above the Yangtze, watching his tower ships.
 
 Turn on **Lord's own backdrop** and the picture follows the lord: the oath for Liu Bei, the sea for Cao Cao, Beigu Tower for Sun Quan.
 
+**Music** (macOS) is off until you choose Soft or Normal. Each lord has an original pentatonic tune, about a minute long and looped. Click ♪ in the status bar to pause it.
+
+To play your own files instead, put them in `~/.config/herdr-app/music/three-kingdoms/`: `liubei`, `caocao` or `sunquan` for one lord, `all` for every lord, as mp3, m4a, aac, wav, aiff or flac. Updates never touch that folder.
+
 Spaces get seven emblems in order — Peach Garden, Hulao Pass, Sleeping Dragon Ridge, Red Cliffs, Changban Bridge, Bronze Sparrow Terrace and Wuzhang Plains.
 
 ## Install

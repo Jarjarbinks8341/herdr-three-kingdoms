@@ -1,7 +1,8 @@
 import { View, div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { spaces, agents, terminals, theme, run, window, keys, setBadge, checking, exec, layoutOptions, shared } from "herdr";
+import { spaces, agents, terminals, theme, run, window, keys, setBadge, checking, exec, layoutOptions, shared, setShared, appHome } from "herdr";
 import { PROVIDERS } from "./usage.js";
+import { musicFor, Player } from "./music.js";
 import { countStatuses } from "./counts.js";
 import { wordsFor, LANGUAGE_OPTION, SYSTEM_LANGUAGE_KEY } from "./words.js";
 
@@ -11,6 +12,8 @@ const STATUSES = ["blocked", "done", "working", "idle"];
 const WAITING_STATUS = "blocked";
 
 const words = () => wordsFor(layoutOptions()[LANGUAGE_OPTION], shared(SYSTEM_LANGUAGE_KEY));
+
+const MUSIC_PAUSED_KEY = "sanguo.music.paused";
 
 const USAGE_PERIOD = 5 * 60 * 1000;
 const USAGE_CHECK_PERIOD = 60 * 1000;
@@ -25,6 +28,7 @@ export default class WorkspaceStatus extends View {
     this.usageErrors = {};
     this.usageReadAt = 0;
     if (checking()) return;
+    this.player = new Player({ exec, home: appHome() });
     cx.timer.every(USAGE_CHECK_PERIOD, (cx) => this.refreshUsage(cx));
   }
 
@@ -86,13 +90,34 @@ export default class WorkspaceStatus extends View {
     setBadge(badge);
   }
 
+  // Called on every render, so it follows the lord, the option and the pause button.
+  syncMusic(cx) {
+    if (!this.player) return;
+    const next = musicFor(layoutOptions(), { paused: shared(MUSIC_PAUSED_KEY) === true, platform: window()?.platform });
+    cx.spawn(() => this.player.want(next));
+  }
+
+  // Shown while the option is on, paused or not.
+  musicButton(t) {
+    if (!musicFor(layoutOptions(), { platform: window()?.platform })) return null;
+    const paused = shared(MUSIC_PAUSED_KEY) === true;
+    return div().id("music").flex_none().cursor_pointer().text_color(paused ? t.dim : t.accent)
+      .hover((s) => s.text_color(t.foreground))
+      .tooltip(paused ? words().ui.musicPlay : words().ui.musicPause)
+      .on_click(() => setShared(MUSIC_PAUSED_KEY, !paused))
+      .child("♪");
+  }
+
   async close() {
     if (this.badge) setBadge(null);
+    await this.player?.stop();
   }
 
   render(cx) {
     const t = theme();
     this.refreshUsage(cx);
+    this.syncMusic(cx);
+    const music = this.musicButton(t);
     const space = spaces().find(s => s.active);
     const counts = countStatuses(agents(), terminals());
     this.showWaitingOnDock(counts[WAITING_STATUS] ?? 0);
@@ -109,6 +134,7 @@ export default class WorkspaceStatus extends View {
       .when(Object.keys(counts).length === 0, el => el.child(words().nobody))
       .child(div().flex_1())
       .when(layoutOptions().usage === true, el => el.children(PROVIDERS.filter(p => this.usage[p.name]).map(p => this.usageItem(p, this.usage[p.name], t))))
+      .when(Boolean(music), el => el.child(music))
       .child(div().id("palette").text_color(t.dim).on_click(() => run("app.palette")).child(this.hint(t)));
   }
 }

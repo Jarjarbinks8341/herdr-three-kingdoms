@@ -268,6 +268,26 @@
       "description": "Follow the lord instead of the choice above: the oath, the sea or Beigu Tower. 背景随主公切换，不用上面选的。",
       "default": false
     },
+    "music": {
+      "kind": "choice",
+      "label": "Music · 背景音乐",
+      "description": "A tune for each lord. Pause it with ♪ in the status bar. macOS only. 每位主公一首曲子，点状态栏的 ♪ 可暂停，仅限 macOS。",
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": "Off · 关闭"
+        },
+        {
+          "value": "soft",
+          "label": "Soft · 轻柔"
+        },
+        {
+          "value": "normal",
+          "label": "Normal · 适中"
+        }
+      ]
+    },
     "usage": {
       "kind": "switch",
       "label": "Model usage · 模型用量",

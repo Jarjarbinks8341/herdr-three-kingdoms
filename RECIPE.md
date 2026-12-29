@@ -18,7 +18,7 @@ cp mods/sanguo-agents/words.js mods/sanguo-spaces/words.js
 
 Working frames swap every 800 ms and sleeping frames every 1800 ms. The two images overlap and their opacity clamps for a crisp swap. Helpers show completed work as idle. The toast mod uses the done or blocked image and substitutes the localized display name in the line. Inactive windows use terminal-notifier or osascript on macOS and notify-send on Linux. Windows has no native banner integration.
 
-The status mod counts agents and their helpers (counts.js) and updates the Dock badge. When enabled and visible it checks Claude, Codex and Gemini usage every five minutes. Failed providers are hidden. The agents mod uses hc read for Claude model and context details.
+The status mod counts agents and their helpers (counts.js) and updates the Dock badge. When enabled and visible it checks Claude, Codex and Gemini usage every five minutes. Failed providers are hidden. It also plays the music: music.js loops afplay and ends it with pkill, because Herdr's playSound can't be stopped. `uv run --no-project --with numpy --with scipy python tools/music.py` composes and renders the tracks (needs ffmpeg). The agents mod uses hc read for Claude model and context details.
 
 ## Regenerate the art
 
