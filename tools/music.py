@@ -268,29 +268,70 @@ def caocao():
 
 
 def sunquan():
-    """Beigu Tower: A yu, a river in motion. Plucked waves and flute, then the fleet's drums and horns."""
-    s = Score(tempo=90, bars=20)
+    """Three generations of Wu. Sun Ce charges and is cut down mid-phrase; Zhou Yu burns the fleet at
+    Red Cliffs; old Sun Quan clings to what is left, stirring up fuss after fuss that comes to nothing."""
+    s = Score(tempo=90, bars=34)
+    charge = [(69, 1), (69, .5), (72, .5), (74, 1), (76, 1), (79, 1.5), (76, .5), (74, 2)]
+    onward = [(76, 1), (76, .5), (79, .5), (81, 1), (79, 1), (76, 1), (74, 1), (72, 2)]
+    river = [(76, 1), (79, 1), (81, 2), (79, .5), (76, .5), (74, 1), (76, 2), (72, 1), (74, 1), (76, 1), (74, 1), (72, 1), (69, 3)]
+    blaze = [(81, 1.5), (84, .5), (81, 1), (79, 1), (76, 2), (79, 2), (74, 1), (76, 1), (72, 1), (74, 1), (69, 4)]
     waves = [(57, 64, 69, 72), (55, 62, 67, 72), (53, 60, 69, 72), (52, 59, 64, 71)]
-    for bar in range(20):
-        w, x, y, z = waves[bar % 4] if bar < 18 else waves[0]
+    bright = lambda m, sec: pluck(m, max(1.5, sec), bright=0.85)
+
+    def ripple(bar, chord, gain=0.17, steps=range(8)):
+        w, x, y, z = chord
         for i, m in enumerate((w, x, y, z, y, x, y, z)):
-            s.add(bar * 4 + i / 2, pluck(m, 2, bright=0.7), 0.25 if i % 4 == 0 else 0.17, 0.3)
-        s.add(bar * 4, pluck(w - 12, 3), 0.26, -0.2)
-        if bar >= 4:
-            s.add(bar * 4, drum(1.2, 64), 0.26)
-            s.add(bar * 4 + 2.5, drum(0.8, 80), 0.13)
-        if bar >= 12:  # the fleet puts out
-            for beat, gain in ((0, .30), (1.5, .20), (2, .30), (3, .22), (3.5, .22)):
-                s.add(bar * 4 + beat, drum(1.2, 60 if beat in (0, 2) else 72), gain, 0.15)
-        if bar in (11, 15):
-            for i in range(8):
-                s.add(bar * 4 + 2 + i / 4, drum(0.7, 78), 0.06 + 0.025 * i, 0.3)
-    a = [(76, 1), (79, 1), (81, 2), (79, .5), (76, .5), (74, 1), (76, 2), (72, 1), (74, 1), (76, 1), (74, 1), (72, 1), (69, 3)]
-    b = [(81, 1.5), (84, .5), (81, 1), (79, 1), (76, 2), (79, 2), (74, 1), (76, 1), (72, 1), (74, 1), (69, 4)]
-    s.line(a + b + a + b[:-1] + [(69, 4)], flute, 0.27, -0.25, start=16)
-    s.line(a, lambda m, d: pluck(m - 12, max(2, d), bright=0.8), 0.20, 0.1, start=48)
-    s.line(b[:-1] + [(69, 4)], lambda m, d: horns(m - 12, d), 0.17, 0.2, start=64)
-    s.add(64, gong(), 0.18)
+            if i in steps:
+                s.add(bar * 4 + i / 2, pluck(m, 2, bright=0.7), gain * (1.45 if i % 4 == 0 else 1), 0.3)
+        s.add(bar * 4, pluck(w - 12, 3), gain * 1.5, -0.2)
+
+    def roll(beat, beats, gain):
+        steps = int(beats * 4)
+        for i in range(steps):
+            s.add(beat + i / 4, drum(0.7, 78), gain * (0.25 + 0.75 * i / steps), 0.3)
+
+    # Sun Ce, bars 0-7: hooves from the first beat, no introduction. The last phrase never ends.
+    gallop = charge + onward + charge + onward[:4]
+    s.line(gallop, bright, 0.40, -0.1)
+    s.line(gallop, lambda m, sec: pluck(m - 12, max(2, sec), bright=0.8), 0.32, 0.25)
+    s.line(charge + onward[:4], lambda m, sec: horns(m - 12, sec), 0.24, 0.1, start=16)
+    for beat in range(27):
+        s.add(beat, drum(0.9, 62), 0.44 if beat % 4 == 0 else 0.30)
+        s.add(beat + .5, drum(0.5, 84), 0.15, 0.2)
+        s.add(beat + .75, drum(0.5, 84), 0.19, 0.2)
+        if beat % 2 == 0:
+            s.add(beat, pluck(45 if beat % 8 < 4 else 43, 2, bright=0.85), 0.32, -0.2)
+    s.add(27, drum(2.5, 44), 0.60)
+    s.line([(64, 3)], flute, 0.14, 0.2, start=29)
+
+    # Zhou Yu at Red Cliffs, bars 8-19: the river, at ease; then the east wind, then fire.
+    for bar in range(8, 20):
+        ripple(bar, waves[bar % 4])
+        if bar >= 12:
+            for beat, gain in ((0, .32), (1.5, .20), (2, .30), (3, .22), (3.5, .22)):
+                s.add(bar * 4 + beat, drum(1.2, 60 if beat in (0, 2) else 72), gain * (1.25 if bar >= 16 else 1), 0.15)
+    s.line(river + blaze + blaze, flute, 0.28, -0.25, start=32)
+    s.line(blaze + blaze, lambda m, sec: pluck(m - 12, max(2, sec), bright=0.8), 0.24, 0.1, start=48)
+    s.add(44, wind(18), 0.13)
+    roll(62, 2, 0.30)
+    s.add(64, gong(), 0.28)
+    s.line(blaze, lambda m, sec: horns(m - 12, sec), 0.27, 0.2, start=64)
+
+    # Old Sun Quan, bars 20-33: two chords going round, a tune that can't get past its third note.
+    for bar in range(20, 33):
+        ripple(bar, waves[(bar % 2) * 3], 0.15 if bar < 28 else 0.11, range(8) if bar < 28 else (0, 3, 4))
+    stuck = [(64, 1), (67, 1), (69, 2)]
+    for start, gain in ((80, .24), (90, .22), (102, .20), (116, .16)):
+        s.line(stuck, flute, gain, -0.25, start=start)
+    # Three campaigns: his brother's charge again, each time weaker, once in the wrong key,
+    # each roll of drums leading to no blow at all.
+    for start, shift, notes, gain in ((84, 0, 6, .22), (96, 1, 4, .19), (108, -2, 3, .13)):
+        s.line([(m - 12 + shift, b) for m, b in charge[:notes]], horns, gain, 0.2, start=start)
+        for i in range(notes):
+            s.add(start + i * 0.75, drum(0.8, 70), gain * 1.3 * (1 - i / notes), 0.1)
+        roll(start + 3.5, 1.5, gain)
+    s.add(128, wind(8), 0.09)
+    s.line([(57, 2.5), (57, 3), (57, 2.5)], string(4), 0.20, start=128)
     s.render("sunquan")
 
 
