@@ -187,32 +187,83 @@ def gong(seconds=6.0):
     return out * np.clip(t / 0.03, 0, 1) / 2.5
 
 
+def surf(seconds):
+    """Waves on the rocks at Jieshi: noise that swells, breaks and drains."""
+    n = int(RATE * seconds)
+    t = np.arange(n) / RATE
+    noise = rng.normal(0, 1, n)
+    deep = sosfilt(butter(2, 500, "low", fs=RATE, output="sos"), noise)
+    spray = sosfilt(butter(2, [900, 4000], "band", fs=RATE, output="sos"), noise)
+    swell = np.maximum(0, np.sin(2 * np.pi * t / 6.3 - 0.6))
+    return (1.6 * deep * (0.3 + swell) + 0.6 * spray * swell**3) * np.clip(t / 2, 0, 1) * np.clip((t[-1] - t) / 4, 0, 1)
+
+
 def caocao():
-    """Viewing the sea: D yu, an army on the march. War drums, horns, heavy strings."""
-    s = Score(tempo=76, bars=18)
+    """After two of Cao Cao's poems. He views the sea, marches, loses everything at Red Cliffs,
+    and starts again: the old steed in the stable still dreams of a thousand miles."""
+    s = Score(tempo=76, bars=28)
     theme = [(62, 1.5), (65, .5), (67, 1), (69, 1), (72, 1.5), (69, .5), (67, 2),
              (69, 1), (67, .5), (65, .5), (67, 1), (62, 1), (60, 1), (62, 3)]
     climb = [(69, 1.5), (72, .5), (74, 2), (72, 1), (69, 1), (72, 2),
              (74, 1), (72, .5), (69, .5), (67, 1), (69, 1), (65, 1), (67, 1), (62, 2)]
-    low = lambda m, d: pluck(m - 12, max(3, d), bright=0.7)
-    # Two bars of drums and gong, then strings alone, horns join, and everyone for the last climb.
-    s.line(theme + climb + theme + climb, low, 0.40, -0.2, start=8)
-    s.line(theme + climb, string(3), 0.22, 0.25, start=8)
-    s.line(climb + theme + climb[:-1] + [(62, 2)], horns, 0.30, 0.1, start=24)
-    s.line(climb, lambda m, d: flute(m + 12, d), 0.10, 0.4, start=56)
-    roots = [38, 38, 45, 38, 38, 41, 36, 38, 38, 38, 45, 38, 38, 41, 36, 38, 38, 38]
-    for bar, root in enumerate(roots):
-        full = bar >= 6
-        for beat, low_skin, gain in ((0, 52, .62), (1.5, 62, .30), (2, 52, .50), (3, 62, .34), (3.5, 62, .34)):
-            s.add(bar * 4 + beat, drum(1.4, low_skin), gain * (1 if full else 0.75), 0.15 if low_skin > 55 else -0.1)
-        if bar % 4 == 1:  # a roll into the next phrase
-            for i in range(8):
-                s.add(bar * 4 + 2 + i / 4, drum(0.7, 74), 0.10 + 0.035 * i, 0.3)
+    low = lambda m, sec: pluck(m - 12, max(3, sec), bright=0.7)
+
+    def march(bar, root, power=1.0):
+        for beat, skin, gain in ((0, 52, .62), (1.5, 62, .30), (2, 52, .50), (3, 62, .34), (3.5, 62, .34)):
+            s.add(bar * 4 + beat, drum(1.4, skin), gain * power, 0.15 if skin > 55 else -0.1)
         for beat in (0, 2):
             s.add(bar * 4 + beat, pluck(root, 3, bright=0.8), 0.30)
             s.add(bar * 4 + beat, pluck(root + 7, 3, bright=0.8), 0.18, 0.2)
-    for bar in (0, 6, 14):
-        s.add(bar * 4, gong(), 0.30)
+
+    def roll(beat, beats, gain):
+        steps = int(beats * 4)
+        for i in range(steps):
+            s.add(beat + i / 4, drum(0.7, 74), gain * (0.25 + 0.75 * i / steps), 0.3)
+
+    # Viewing the sea, bars 0-5: surf, one great drum, the theme low and alone.
+    s.add(0, surf(23), 0.16)
+    s.add(0, gong(), 0.26)
+    for bar in range(6):
+        s.add(bar * 4, drum(2.2, 50), 0.45)
+        s.add(bar * 4, pluck(38, 5, bright=0.7), 0.30, 0.2)
+    s.line(theme, low, 0.44, -0.2, start=8)
+    s.line([(None, 4), (74, 4), (None, 4), (69, 4)], flute, 0.10, 0.4, start=8)
+    roll(22, 2, 0.32)
+
+    # The march, bars 6-13: horns over war drums.
+    s.add(24, gong(), 0.30)
+    s.line(theme + climb, low, 0.40, -0.2, start=24)
+    s.line(theme + climb, horns, 0.28, 0.1, start=24)
+    for bar, root in enumerate((38, 38, 45, 38, 38, 41, 36, 38), start=6):
+        march(bar, root)
+    roll(38, 2, 0.35)
+
+    # Red Cliffs, bars 14-17: one blow and the army is gone. A lone string sinks, a heart still beats.
+    s.add(56, drum(3, 40), 0.70)
+    s.add(56, gong(8), 0.34)
+    s.line([(None, 1), (62, 2), (60, 1), (57, 4), (55, 2), (53, 2), (50, 4)], string(4), 0.34, start=56)
+    for beat, gain in ((64, .16), (64.5, .11), (66, .19), (66.5, .13), (68, .24), (68.5, .17), (69, .28), (69.5, .2)):
+        s.add(beat, drum(1.0, 54), gain)
+    roll(70, 2, 0.45)
+
+    # The old steed, bars 18-27: the same theme, stronger than before, and this time it climbs past the top.
+    beyond = [(69, 1.5), (72, .5), (74, 2), (72, 1), (74, 1), (77, 2),
+              (74, 1), (77, .5), (79, .5), (81, 2), (79, 1), (77, 1), (79, 2)]
+    finale = [(81, 2), (79, 1), (77, 1), (74, 4)]
+    rise = theme + beyond + finale
+    s.add(72, gong(), 0.36)
+    s.line(rise, low, 0.40, -0.2, start=72)
+    s.line(rise, horns, 0.36, 0.1, start=72)
+    s.line(rise, string(2.5), 0.24, 0.35, start=72)
+    s.line(beyond + finale, flute, 0.12, 0.4, start=88)
+    for bar, root in enumerate((38, 38, 45, 38, 38, 41, 43, 45, 45), start=18):
+        march(bar, root, 1.15)
+    roll(86, 2, 0.40)
+    roll(102, 2, 0.48)
+    s.add(108, gong(8), 0.38)
+    for beat in (108, 109, 109.5, 110):
+        s.add(beat, drum(2.0, 48), 0.75)
+        s.add(beat, pluck(38, 3, bright=0.8), 0.34)
     s.render("caocao")
 
 

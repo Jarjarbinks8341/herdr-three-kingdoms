@@ -61,7 +61,7 @@ Choose **Beigu Tower** for Sun Quan above the Yangtze, watching his tower ships.
 
 Turn on **Lord's own backdrop** and the picture follows the lord: the oath for Liu Bei, the sea for Cao Cao, Beigu Tower for Sun Quan.
 
-**Music** (macOS) is off until you choose Soft or Normal. Each lord has an original pentatonic tune of one to one and a half minutes, looped. Liu Bei's runs from the peach garden oath through Zhuge Liang's cottage to the autumn wind at Wuzhang Plains. Click ♪ in the status bar to pause it.
+**Music** (macOS) is off until you choose Soft or Normal. Each lord has an original pentatonic tune of one to one and a half minutes, looped. Liu Bei's runs from the peach garden oath through Zhuge Liang's cottage to the autumn wind at Wuzhang Plains. Cao Cao's follows two of his poems: he views the sea, marches, loses at Red Cliffs and rises again, the old steed that still dreams of a thousand miles. Click ♪ in the status bar to pause it.
 
 To play your own files instead, put them in `~/.config/herdr-app/music/three-kingdoms/`: `liubei`, `caocao` or `sunquan` for one lord, `all` for every lord, as mp3, m4a, aac, wav, aiff or flac. Updates never touch that folder.
 
