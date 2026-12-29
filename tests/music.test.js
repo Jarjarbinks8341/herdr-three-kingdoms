@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
-import { musicFor, ownTrack, Player, VOLUMES } from "../mods/sanguo-status/music.js";
+import { musicFor, ownTrack, Player, TRACKS, VOLUMES } from "../mods/sanguo-status/music.js";
 import { CAMPS } from "../mods/sanguo-agents/casting.js";
 
 const root = new URL("../", import.meta.url);
@@ -32,20 +32,33 @@ test("music is off unless chosen, and only on macOS", () => {
 });
 
 test("every lord has a track, and the option offers every volume", () => {
-  for (const lord of Object.keys(CAMPS)) assert.ok(statSync(new URL(`mods/sanguo-status/music/${lord}.m4a`, root)).size > 100000, lord);
+  assert.deepEqual(Object.keys(TRACKS), Object.keys(CAMPS));
+  for (const name of Object.values(TRACKS).flat()) assert.ok(statSync(new URL(`mods/sanguo-status/music/${name}.m4a`, root)).size > 100000, name);
   const { music } = JSON.parse(readFileSync(new URL("layouts/three-kingdoms.json", root), "utf8")).options;
   assert.equal(music.default, "off");
   assert.deepEqual(music.choices.map((c) => c.value), ["off", ...Object.keys(VOLUMES)]);
 });
 
+test("a lord's tunes take turns, and a pause goes on with the next", async () => {
+  const { player, finish, played } = fake();
+  player.want({ track: "liubei", volume: 0.4 }); await settle();
+  await finish(90000);
+  await finish(90000);
+  assert.deepEqual(played(), ["liubei.m4a", "longzhong.m4a", "liubei.m4a"]);
+  player.want(null); await settle();
+  await finish(9000, 15);
+  player.want({ track: "liubei", volume: 0.4 }); await settle();
+  assert.equal(played().at(-1), "longzhong.m4a");
+});
+
 test("a track loops, and asking again for the same one changes nothing", async () => {
   const { player, finish, played } = fake();
-  const want = { track: "liubei", volume: 0.4 };
+  const want = { track: "caocao", volume: 0.4 };
   player.want(want); await settle();
   player.want({ ...want }); await settle();
-  assert.deepEqual(played(), ["liubei.m4a"]);
+  assert.deepEqual(played(), ["caocao.m4a"]);
   await finish(60000);
-  assert.deepEqual(played(), ["liubei.m4a", "liubei.m4a"]);
+  assert.deepEqual(played(), ["caocao.m4a", "caocao.m4a"]);
 });
 
 test("a new lord ends the old track, and silence starts nothing", async () => {

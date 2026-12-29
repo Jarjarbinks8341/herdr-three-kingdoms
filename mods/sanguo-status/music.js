@@ -6,7 +6,12 @@ const FOLDER = "mods/sanguo-status/music";
 // lord, all.mp3 for every lord. They win over the tracks that come with the theme.
 const OWN_FOLDER = "music/three-kingdoms";
 const OWN_FILE = /\.(mp3|m4a|aac|wav|aiff?|flac)$/i;
-const LORDS = ["liubei", "caocao", "sunquan"];
+// Each lord's tunes, played in turn.
+export const TRACKS = {
+  liubei: ["liubei", "longzhong"],
+  caocao: ["caocao"],
+  sunquan: ["sunquan"],
+};
 export const VOLUMES = { soft: 0.15, normal: 0.4 };
 // A track lasts a minute or more. One that ends sooner than this was killed or couldn't play.
 const TOO_SHORT = 5000;
@@ -16,7 +21,7 @@ const EXEC_TIMEOUT = 600000;
 // What should be playing for these layout options: { track, volume }, or null for silence.
 export function musicFor({ music, lord }, { paused = false, platform = "macos" } = {}) {
   if (paused || platform !== "macos" || !Object.hasOwn(VOLUMES, music ?? "")) return null;
-  return { track: LORDS.includes(lord) ? lord : "liubei", volume: VOLUMES[music] };
+  return { track: Object.hasOwn(TRACKS, lord ?? "") ? lord : "liubei", volume: VOLUMES[music] };
 }
 
 // `names`: what's in the person's folder. Null when nothing there fits this lord.
@@ -34,6 +39,7 @@ export class Player {
     this.now = now;
     this.key = null;
     this.turn = 0;
+    this.rounds = {}; // kept over a pause, so it goes on with the next tune
   }
 
   // Safe to call on every render: only a change does anything.
@@ -73,7 +79,10 @@ export class Player {
     } catch (e) {
       console.warn(`Background music: can't list ${this.ownFolder}: ${e?.message ?? e}`);
     }
-    return own ? `${this.ownFolder}/${own}` : `${this.folder}/${track}.m4a`;
+    if (own) return `${this.ownFolder}/${own}`;
+    const round = this.rounds[track] ?? 0;
+    this.rounds[track] = round + 1;
+    return `${this.folder}/${TRACKS[track][round % TRACKS[track].length]}.m4a`;
   }
 
   stop() {
