@@ -322,7 +322,9 @@ export default class Agents extends View {
     const pic = hero ? heroSprite(edition?.sprite ?? hero, st, HELPER_SPRITE_SIZE) : icon(k.program, 14, t.foreground);
     const on = k.address === shown;
     const machine = k.address.includes("/") ? k.address.split("/")[0] : null;
-    const task = k.name || k.template || k.program?.name || k.address;
+    // A name the person gave the pane wins: a terminal's own name is fixed when it starts.
+    const given = panes().find((p) => p.terminal === k.address)?.name;
+    const task = given || k.name || k.template || k.program?.name || k.address;
     return h_flex()
       .id(`sub-${k.address}`)
       .pl(hero ? 12 : 39)
